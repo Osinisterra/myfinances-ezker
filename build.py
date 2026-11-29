@@ -274,12 +274,44 @@ def page(lang: str, key: str, body: str, title: str) -> str:
 """
 
 
+HOME_BODY = {
+"es": """<h2>Qué hace</h2>
+<ul>
+<li>Reúne tus cuentas de ahorro, tarjetas de crédito, efectivo e inversiones, en pesos y en dólares (con la TRM oficial).</li>
+<li>Registra tus compras, transferencias y depósitos a partir de los avisos de tus bancos, para que no tengas que escribirlos.</li>
+<li>Importa los extractos en PDF de tus bancos y los concilia con tus movimientos.</li>
+<li>Presupuestos por categoría, pagos programados y avisos de fecha de pago de tus tarjetas.</li>
+</ul>
+<h2>Gmail (opcional)</h2>
+<p>Si conectas Gmail, MyFinances pide permiso de <strong>solo lectura</strong> (<code>gmail.readonly</code>) para leer, en tu teléfono, únicamente los correos de los remitentes de tus bancos (avisos de compras, transferencias, depósitos y extractos) y convertirlos en movimientos. Los datos de Gmail se procesan solo en tu teléfono: no se envían a ningún servidor, no se comparten, no se usan para publicidad ni para entrenar IA, y ninguna persona los lee. Puedes desconectar Gmail en Ajustes cuando quieras. Detalles en la <a href="privacidad/">política de privacidad</a>.</p>""",
+"en": """<h2>What it does</h2>
+<ul>
+<li>Brings together your savings accounts, credit cards, cash and investments, in Colombian pesos and US dollars (with the official exchange rate).</li>
+<li>Records your purchases, transfers and deposits from your banks' alert emails, so you don't have to type them.</li>
+<li>Imports your banks' PDF statements and reconciles them with your transactions.</li>
+<li>Budgets by category, scheduled payments and credit card due-date reminders.</li>
+</ul>
+<h2>Gmail (optional)</h2>
+<p>If you connect Gmail, MyFinances asks for <strong>read-only</strong> access (<code>gmail.readonly</code>) to read, on your phone, only the emails sent by your banks (purchase, transfer and deposit alerts and statements) and turn them into transactions. Gmail data is processed only on your phone: it is not sent to any server, not shared, not used for ads or to train AI, and no person reads it. You can disconnect Gmail in Settings at any time. Details in the <a href="privacy/">privacy policy</a>.</p>""",
+"pt": """<h2>O que faz</h2>
+<ul>
+<li>Reúne suas contas, cartões de crédito, dinheiro e investimentos, em pesos colombianos e dólares (com a taxa de câmbio oficial).</li>
+<li>Registra suas compras, transferências e depósitos a partir dos e-mails de alerta dos seus bancos, para você não precisar digitá-los.</li>
+<li>Importa os extratos em PDF dos seus bancos e os concilia com suas movimentações.</li>
+<li>Orçamentos por categoria, pagamentos programados e lembretes de vencimento dos cartões.</li>
+</ul>
+<h2>Gmail (opcional)</h2>
+<p>Se você conectar o Gmail, o MyFinances pede acesso <strong>somente leitura</strong> (<code>gmail.readonly</code>) para ler, no seu telefone, apenas os e-mails dos seus bancos (alertas de compras, transferências, depósitos e extratos) e transformá-los em movimentações. Os dados do Gmail são processados só no seu telefone: não são enviados a nenhum servidor, não são compartilhados, não são usados para publicidade nem para treinar IA, e nenhuma pessoa os lê. Você pode desconectar o Gmail nos Ajustes quando quiser. Detalhes na <a href="privacidade/">política de privacidade</a>.</p>""",
+}
+
+
 def home(lang: str) -> str:
     ui = UI[lang]
     here = PATHS["home"][lang]
     body = f"""<div class="hero"><img src="{rel(here, 'icon.png')}" alt=""><h1>MyFinances</h1>
 <p class="lead">{ui['home_lead']}</p>
-<div class="links"><a class="button" href="{rel(here, PATHS['privacy'][lang])}">{ui['privacy']}</a><a class="button" href="{rel(here, PATHS['support'][lang])}">{ui['support']}</a></div></div>"""
+<div class="links"><a class="button" href="{rel(here, PATHS['privacy'][lang])}">{ui['privacy']}</a><a class="button" href="{rel(here, PATHS['support'][lang])}">{ui['support']}</a></div></div>
+{HOME_BODY[lang]}"""
     return page(lang, "home", body, "MyFinances")
 
 
