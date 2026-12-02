@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Genera las páginas públicas de MyFinances (privacidad y soporte) en español, inglés y portugués.
 Uso: python3 build.py  → escribe los .html junto a este archivo (GitHub Pages los sirve tal cual)."""
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -19,14 +20,11 @@ LANG_NAMES = {"es": "Español", "en": "English", "pt": "Português"}
 
 UI = {
     "es": {"privacy": "Privacidad", "support": "Soporte", "updated": "Última actualización",
-           "tagline": "Tus cuentas, tarjetas e inversiones en un solo lugar, al día con tus correos y extractos.",
-           "home_lead": "MyFinances es una app de finanzas personales para iPhone y Android. Tus datos se quedan en tu teléfono: sin servidores y sin cuentas que crear."},
+           "tagline": "Tus cuentas, tarjetas e inversiones en un solo lugar, al día con tus correos y extractos."},
     "en": {"privacy": "Privacy", "support": "Support", "updated": "Last updated",
-           "tagline": "Your accounts, cards and investments in one place, kept up to date with your emails and statements.",
-           "home_lead": "MyFinances is a personal finance app for iPhone and Android. Your data stays on your phone: no servers and no accounts to create."},
+           "tagline": "Your accounts, cards and investments in one place, kept up to date with your emails and statements."},
     "pt": {"privacy": "Privacidade", "support": "Suporte", "updated": "Última atualização",
-           "tagline": "Suas contas, cartões e investimentos em um só lugar, atualizados com seus e-mails e extratos.",
-           "home_lead": "MyFinances é um app de finanças pessoais para iPhone e Android. Seus dados ficam no seu telefone: sem servidores e sem contas para criar."},
+           "tagline": "Suas contas, cartões e investimentos em um só lugar, atualizados com seus e-mails e extratos."},
 }
 
 PRIVACY = {
@@ -230,33 +228,7 @@ SUPPORT = {
 """,
 }
 
-CSS = """
-:root{--bg:#f6f7fb;--card:#fff;--text:#14182b;--muted:#5d6478;--accent:#3b5bdb;--line:#e4e7f0}
-@media (prefers-color-scheme:dark){:root{--bg:#0b0e1a;--card:#151a2c;--text:#eef0f7;--muted:#9aa2b8;--accent:#7f9cff;--line:#262c42}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-.wrap{max-width:720px;margin:0 auto;padding:24px 16px 64px}
-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
-header a.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:700;font-size:20px;margin-right:auto}
-header img{width:40px;height:40px;border-radius:10px}
-nav a{color:var(--muted);text-decoration:none;margin-left:14px;font-size:15px}
-nav a.on{color:var(--accent);font-weight:600}
-main{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 24px}
-h1{font-size:30px;line-height:1.2;margin:0 0 12px}
-h2{font-size:19px;margin:28px 0 6px}
-p{margin:8px 0}
-.lead{font-size:18px}
-.note,.updated{color:var(--muted);font-size:14px}
-a{color:var(--accent)}
-.button{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:8px 18px;border-radius:999px;font-weight:600;margin-left:6px}
-details{border-top:1px solid var(--line);padding:12px 0}
-summary{cursor:pointer;font-weight:600}
-.langs{margin-top:20px;text-align:center;font-size:14px;color:var(--muted)}
-.langs a{color:var(--muted);margin:0 8px}
-.hero{text-align:center}
-.hero img{width:96px;height:96px;border-radius:22px;margin:8px 0 12px}
-.links{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap}
-"""
+
 
 
 def rel(from_path: str, to_path: str) -> str:
@@ -264,15 +236,341 @@ def rel(from_path: str, to_path: str) -> str:
     return "../" * depth + to_path
 
 
+APP_STORE = "https://apps.apple.com/co/app/myfinances-co/id6837031826"
+
+# Textos de la página principal. El párrafo de Gmail lo exige la verificación de Google: no quitarlo.
+HOME = {
+"es": {
+    "h1": "Tu plata,<br>en orden.",
+    "p1": "MyFinances es una app de finanzas personales para iPhone y Android. Cuentas, tarjetas, efectivo e inversiones en un solo lugar, en pesos y en dólares (con la TRM oficial). Tus datos se quedan en tu teléfono: sin servidores y sin cuentas que crear.",
+    "cta": "Descárgala en el App Store", "how": "Cómo funciona ↓",
+    "h2": "Sin escribir<br>nada.",
+    "p2": "Los avisos de compras, transferencias y depósitos que te manda tu banco se vuelven movimientos solos.",
+    "p2b": "Conecta Gmail u Outlook en modo solo lectura. La app busca únicamente los correos de tus bancos.",
+    "tx_sub": "Nequi · hoy", "tag": "Desde el correo",
+    "h3": "Extractos<br>que cuadran.",
+    "p3": "Importa el PDF de tu banco y la app lo concilia con tus movimientos. Presupuestos por categoría, pagos programados y aviso antes de la fecha de pago de tus tarjetas.",
+    "pdf": "PDF · Extracto",
+    "h4": "Se queda<br>en tu teléfono.",
+    "p4": "Sin servidores, sin publicidad, sin rastreo. El desarrollador no puede ver tus cuentas ni tus movimientos.",
+    "chips": ["Sin servidores", "Sin anuncios", "Face ID", "Respaldo cifrado"],
+    "gmail": "<strong>Gmail (opcional).</strong> Si conectas Gmail, MyFinances pide permiso de <strong>solo lectura</strong> (<code>gmail.readonly</code>) para leer, en tu teléfono, únicamente los correos de los remitentes de tus bancos (avisos de compras, transferencias, depósitos y extractos) y convertirlos en movimientos. Los datos de Gmail se procesan solo en tu teléfono: no se envían a ningún servidor, no se comparten, no se usan para publicidad ni para entrenar IA, y ninguna persona los lee. Puedes desconectar Gmail en Ajustes cuando quieras. Detalles en la <a href=\"{privacy}\">política de privacidad</a>.",
+    "made": "Hecho en Colombia",
+},
+"en": {
+    "h1": "Your money,<br>in order.",
+    "p1": "MyFinances is a personal finance app for iPhone and Android. Accounts, cards, cash and investments in one place, in Colombian pesos and US dollars (with the official exchange rate). Your data stays on your phone: no servers and no accounts to create.",
+    "cta": "Download on the App Store", "how": "How it works ↓",
+    "h2": "No typing<br>needed.",
+    "p2": "The purchase, transfer and deposit alerts your bank sends you turn into transactions on their own.",
+    "p2b": "Connect Gmail or Outlook with read-only access. The app only looks for emails from your banks.",
+    "tx_sub": "Nequi · today", "tag": "From email",
+    "h3": "Statements<br>that add up.",
+    "p3": "Import your bank's PDF statement and the app reconciles it with your transactions. Budgets by category, scheduled payments and reminders before your credit card due dates.",
+    "pdf": "PDF · Statement",
+    "h4": "It stays<br>on your phone.",
+    "p4": "No servers, no ads, no tracking. The developer can't see your accounts or transactions.",
+    "chips": ["No servers", "No ads", "Face ID", "Encrypted backup"],
+    "gmail": "<strong>Gmail (optional).</strong> If you connect Gmail, MyFinances asks for <strong>read-only</strong> access (<code>gmail.readonly</code>) to read, on your phone, only the emails sent by your banks (purchase, transfer and deposit alerts and statements) and turn them into transactions. Gmail data is processed only on your phone: it is not sent to any server, not shared, not used for ads or to train AI, and no person reads it. You can disconnect Gmail in Settings at any time. Details in the <a href=\"{privacy}\">privacy policy</a>.",
+    "made": "Made in Colombia",
+},
+"pt": {
+    "h1": "Seu dinheiro,<br>em ordem.",
+    "p1": "MyFinances é um app de finanças pessoais para iPhone e Android. Contas, cartões, dinheiro e investimentos em um só lugar, em pesos colombianos e dólares (com a taxa de câmbio oficial). Seus dados ficam no seu telefone: sem servidores e sem contas para criar.",
+    "cta": "Baixe na App Store", "how": "Como funciona ↓",
+    "h2": "Sem digitar<br>nada.",
+    "p2": "Os alertas de compras, transferências e depósitos que seu banco envia viram movimentações sozinhos.",
+    "p2b": "Conecte o Gmail ou o Outlook com acesso somente leitura. O app procura apenas os e-mails dos seus bancos.",
+    "tx_sub": "Nequi · hoje", "tag": "Do e-mail",
+    "h3": "Extratos<br>que batem.",
+    "p3": "Importe o PDF do seu banco e o app o concilia com suas movimentações. Orçamentos por categoria, pagamentos programados e lembrete antes do vencimento dos cartões.",
+    "pdf": "PDF · Extrato",
+    "h4": "Fica<br>no seu telefone.",
+    "p4": "Sem servidores, sem publicidade, sem rastreamento. O desenvolvedor não pode ver suas contas nem suas movimentações.",
+    "chips": ["Sem servidores", "Sem anúncios", "Face ID", "Backup criptografado"],
+    "gmail": "<strong>Gmail (opcional).</strong> Se você conectar o Gmail, o MyFinances pede acesso <strong>somente leitura</strong> (<code>gmail.readonly</code>) para ler, no seu telefone, apenas os e-mails dos seus bancos (alertas de compras, transferências, depósitos e extratos) e transformá-los em movimentações. Os dados do Gmail são processados só no seu telefone: não são enviados a nenhum servidor, não são compartilhados, não são usados para publicidade nem para treinar IA, e nenhuma pessoa os lê. Você pode desconectar o Gmail nos Ajustes quando quiser. Detalhes na <a href=\"{privacy}\">política de privacidade</a>.",
+    "made": "Feito na Colômbia",
+},
+}
+
+
+def topbar(lang: str, key: str) -> str:
+    here = PATHS[key][lang]
+    nav = "".join(
+        f'<a class="{"on" if k == key else ""}" href="{rel(here, PATHS[k][lang])}">{UI[lang][k]}</a>'
+        for k in ("privacy", "support"))
+    langs = "".join(
+        f'<a class="lang{" on" if l == lang else ""}" href="{rel(here, PATHS[key][l])}" hreflang="{l}">{l.upper()}</a>'
+        for l in ("es", "en", "pt"))
+    return (f'<header class="top" id="top"><a class="brand" href="{rel(here, PATHS["home"][lang])}">'
+            f'<img src="{rel(here, "icon.png")}" alt="">MyFinances</a><nav>{nav}<span class="langs">{langs}</span></nav></header>')
+
+
+def footer(lang: str, key: str) -> str:
+    here = PATHS[key][lang]
+    links = "".join(f'<a href="{rel(here, PATHS[k][lang])}">{UI[lang][k]}</a>' for k in ("privacy", "support"))
+    links += "".join(f'<a href="{rel(here, PATHS[key][l])}" hreflang="{l}">{LANG_NAMES[l]}</a>' for l in ("es", "en", "pt"))
+    return (f'<footer class="foot"><a class="brand" href="{rel(here, PATHS["home"][lang])}"><img src="{rel(here, "icon.png")}" alt="">MyFinances</a>'
+            f'<div class="links">{links}</div><span class="made">{HOME[lang]["made"]}</span></footer>')
+
+
+def home(lang: str) -> str:
+    t = HOME[lang]
+    here = PATHS["home"][lang]
+    privacy = rel(here, PATHS["privacy"][lang])
+    pill = '<div class="pill"></div>'
+    chips = "".join(f"<span>{c}</span>" for c in t["chips"])
+    lines = '<div class="line"></div>'
+    ok = '<div class="line ok"><i>✓</i><s></s></div>'
+    return f"""<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyFinances</title>
+<meta name="description" content="{UI[lang]['tagline']}">
+<link rel="icon" href="{rel(here, 'icon.png')}">
+<link rel="stylesheet" href="{rel(here, 'home.css')}">
+</head>
+<body class="home">
+{topbar(lang, "home")}
+<nav class="dots" id="dots" aria-hidden="true"><a href="#s1"></a><a href="#s2"></a><a href="#s3"></a><a href="#s4"></a></nav>
+<div class="coin" id="coin" aria-hidden="true"></div>
+<main>
+<section class="s1" id="s1" data-dark="0">
+  <div class="copy">
+    <div class="num">01</div>
+    <h1>{t['h1']}</h1>
+    <p>{t['p1']}</p>
+    <a class="cta" href="{APP_STORE}">{t['cta']}</a><a class="cta ghost" href="#s2">{t['how']}</a>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <div class="stacks">
+      <div class="col float">{pill * 2}</div>
+      <div class="col float">{pill * 3}</div>
+      <div class="col float"><div class="slot" data-coin="1"></div>{pill * 3}</div>
+    </div>
+  </div>
+</section>
+<section class="s2 flip" id="s2" data-dark="1">
+  <div class="copy">
+    <div class="num">02</div>
+    <h2>{t['h2']}</h2>
+    <p>{t['p2']}</p>
+    <p>{t['p2b']}</p>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <div class="flow">
+      <div class="card mail"><div class="from">Nequi</div><div class="subj">Tu comprobante de pago</div>
+        <div class="body">Pagaste con Nequi tu factura por $272.810 en Claro Móvil.</div></div>
+      <div class="arrow">↓</div>
+      <div class="card tx"><div class="ico">N</div>
+        <div class="what"><b>Claro Móvil</b><span>{t['tx_sub']}</span><br><span class="tag">{t['tag']}</span></div>
+        <div class="amt">−$272.810</div><div class="badge" data-coin="2" data-scale=".5"></div></div>
+    </div>
+  </div>
+</section>
+<section class="s3" id="s3" data-dark="1">
+  <div class="copy">
+    <div class="num">03</div>
+    <h2>{t['h3']}</h2>
+    <p>{t['p3']}</p>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <div class="sheet"><div class="pdf">PDF</div>{lines * 3}</div>
+    <div class="sheet"><div class="pdf">PDF</div>{lines * 4}</div>
+    <div class="sheet"><div class="pdf">{t['pdf']}</div>{ok * 3}<div class="line ok" data-coin="3" data-scale=".7"><i>✓</i><s></s></div></div>
+  </div>
+</section>
+<section class="s4 flip" id="s4" data-dark="0">
+  <div class="copy">
+    <div class="num">04</div>
+    <h2>{t['h4']}</h2>
+    <p>{t['p4']}</p>
+    <div class="chips">{chips}</div>
+    <p class="fine">{t['gmail'].format(privacy=privacy)}</p>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <div class="phone"><div class="lock" data-coin="4" data-scale=".6"></div></div>
+  </div>
+</section>
+</main>
+{footer(lang, "home")}
+<script src="{rel(here, 'home.js')}"></script>
+</body>
+</html>
+"""
+
+
+SHARED_CSS = """
+:root{--blue1:#4C9DF6;--blue2:#2A5BD7;--accent:#3D5AFE;--ink:#0B0B0F;--muted:#5D6275;--peri:#E9EDFF;--mint:#DDF3E6;--green:#0F7A3D;--navy:#0B1440;--coin:#F7CE5B;--coin2:#E4A92C;--pill:#F4F6FF;--pill2:#C9D4FA;
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-x:hidden}
+a{color:inherit}
+.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(16px,4vw,48px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;text-decoration:none;color:#fff;letter-spacing:-.01em}
+.brand img{width:30px;height:30px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,40,.25)}
+.top nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.top nav>a,.langs{font-size:14px;font-weight:600;text-decoration:none;color:#fff;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .2s,color .2s}
+.langs{display:flex;gap:2px;padding:4px}
+.langs a{text-decoration:none;padding:4px 8px;border-radius:999px;opacity:.7;font-size:13px}
+.langs a.on{opacity:1;background:rgba(255,255,255,.22)}
+.top.dark .brand,.top.dark nav>a,.top.dark .langs{color:var(--ink)}
+.top.dark nav>a,.top.dark .langs{background:rgba(11,11,15,.06)}
+.top.dark .langs a.on{background:rgba(11,11,15,.08)}
+.foot{background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;padding:26px clamp(16px,6vw,96px);font-size:14px}
+.foot .links{display:flex;gap:20px;flex-wrap:wrap}
+.foot .links a{text-decoration:none;opacity:.75}
+.foot .links a:hover{opacity:1}
+.foot .made{opacity:.5}
+@media (max-width:820px){.top{position:absolute}}
+@media (max-width:560px){.top nav>a{padding:7px 11px;font-size:13px}.top{padding:12px 16px}.top .langs{display:none}}
+"""
+
+HOME_CSS = SHARED_CSS + """
+html{scroll-behavior:smooth}
+body.home{background:var(--navy)}
+section{position:relative;min-height:100svh;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:clamp(24px,5vw,80px);padding:110px clamp(16px,6vw,96px) 90px;overflow:hidden}
+section.flip{grid-template-columns:1fr 1.05fr}
+section.flip .copy{order:2}
+.s1{background:radial-gradient(120% 90% at 80% 20%,#6DB3FF 0%,var(--blue1) 35%,var(--blue2) 100%);color:#fff}
+.s2{background:radial-gradient(110% 90% at 20% 30%,#fff 0%,var(--peri) 60%,#DCE3FF 100%)}
+.s3{background:radial-gradient(110% 90% at 80% 30%,#F3FBF6 0%,var(--mint) 60%,#CBEBD8 100%)}
+.s4{background:radial-gradient(120% 100% at 70% 30%,#1C2A6B 0%,var(--navy) 70%);color:#fff}
+.num{font-weight:200;font-size:clamp(72px,11vw,168px);line-height:.85;letter-spacing:-.04em;opacity:.9}
+.s2 .num{color:var(--accent)}.s3 .num{color:var(--green)}.s4 .num{color:var(--coin)}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1;font-size:clamp(40px,6vw,84px);margin:14px 0 18px}
+.copy p{font-size:clamp(16px,1.5vw,20px);line-height:1.5;max-width:30em;opacity:.88}
+.copy p+p{margin-top:12px}
+.cta{display:inline-flex;align-items:center;margin-top:28px;padding:14px 22px;border-radius:999px;background:var(--coin);color:var(--ink);font-weight:800;text-decoration:none;box-shadow:0 6px 0 var(--coin2),0 18px 30px rgba(0,0,40,.25);transition:transform .15s}
+.cta:hover{transform:translateY(-2px)}
+.cta:active{transform:translateY(3px);box-shadow:0 3px 0 var(--coin2),0 10px 20px rgba(0,0,40,.25)}
+.ghost{margin-left:10px;background:rgba(255,255,255,.16);color:#fff;box-shadow:none}
+.scene{position:relative;height:min(62vh,520px);display:grid;place-items:center;perspective:900px}
+.pill,.slot,.coin{width:clamp(70px,8vw,112px);height:clamp(26px,3vw,40px);border-radius:999px}
+.pill{background:linear-gradient(180deg,#fff 0%,var(--pill) 55%,#E3E9FF 100%);box-shadow:0 7px 0 var(--pill2),0 14px 26px rgba(10,20,80,.28),inset 0 2px 0 #fff}
+.slot{border:2px dashed rgba(255,255,255,.45)}
+.stacks{display:flex;align-items:flex-end;gap:clamp(14px,2vw,26px);transform:rotateX(14deg) rotateY(-16deg);transform-style:preserve-3d}
+.col{display:flex;flex-direction:column;gap:clamp(8px,1vw,12px)}
+.float{animation:bob 6s ease-in-out infinite}
+.col:nth-child(2){animation-delay:-2s}.col:nth-child(3){animation-delay:-4s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.coin{position:fixed;left:0;top:0;z-index:15;background:linear-gradient(180deg,#FFE58F 0%,var(--coin) 50%,#F0BA3A 100%);box-shadow:0 7px 0 var(--coin2),0 16px 28px rgba(60,30,0,.3),inset 0 2px 0 #FFF3C4;pointer-events:none;will-change:transform;opacity:0;transition:opacity .3s}
+.coin.ready{opacity:1}
+.flow{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}
+.card{position:relative;background:#fff;border-radius:22px;box-shadow:0 24px 50px rgba(30,40,120,.18);padding:20px 22px;width:min(380px,92%)}
+.mail{transform:rotate(-4deg) translateX(-8%)}
+.mail .from{font-size:12px;font-weight:700;color:var(--muted)}
+.mail .subj{font-size:15px;font-weight:700;margin:6px 0}
+.mail .body{font-size:13px;color:var(--muted);line-height:1.45}
+.tx{transform:rotate(2deg) translateX(8%);display:flex;align-items:center;gap:14px}
+.tx .ico{width:42px;height:42px;border-radius:12px;background:#DA0081;color:#fff;display:grid;place-items:center;font-weight:800}
+.tx .what{flex:1}.tx .what b{display:block;font-size:15px}.tx .what span{font-size:12px;color:var(--muted)}
+.tx .amt{font-weight:800;font-size:17px}
+.tag{display:inline-block;font-size:11px!important;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--peri);color:var(--accent)!important;margin-top:6px;white-space:nowrap}
+.badge{position:absolute;right:-14px;top:-16px;width:56px;height:20px}
+.arrow{font-size:38px;color:var(--accent);opacity:.45;line-height:1}
+.sheet{position:absolute;width:min(250px,60%);aspect-ratio:.77;background:#fff;border-radius:16px;box-shadow:0 24px 50px rgba(10,80,40,.16);padding:20px}
+.sheet:nth-child(1){transform:rotate(-10deg) translate(-30%,4%)}
+.sheet:nth-child(2){transform:rotate(-3deg) translate(-8%,-2%)}
+.sheet:nth-child(3){transform:rotate(5deg) translate(16%,-6%)}
+.line{height:9px;border-radius:5px;background:#EDF1EE;margin:12px 0}
+.line.ok{background:none;display:flex;align-items:center;gap:8px;height:auto}
+.line.ok i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--green);color:#fff;font-style:normal;font-size:11px;display:grid;place-items:center}
+.line.ok s{flex:1;height:9px;border-radius:5px;background:#EDF1EE}
+.pdf{font-size:12px;font-weight:800;color:#C4261B}
+.phone{width:min(230px,56%);aspect-ratio:.49;border-radius:40px;background:linear-gradient(160deg,#27357D,#121B4D);box-shadow:inset 0 0 0 8px #0A0F2C,0 30px 60px rgba(0,0,0,.45);display:grid;place-items:center;transform:rotateY(-14deg) rotateX(8deg)}
+.lock{width:64px;height:54px;border-radius:14px;background:var(--coin);position:relative;box-shadow:0 6px 0 var(--coin2)}
+.lock:before{content:"";position:absolute;left:50%;top:-30px;width:38px;height:40px;transform:translateX(-50%);border:8px solid #E8ECFF;border-bottom:none;border-radius:22px 22px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{font-size:13px;font-weight:600;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.1)}
+.copy p.fine{font-size:13px;opacity:.65;margin-top:22px;max-width:42em}
+.fine a{color:var(--coin)}
+.fine code{font-size:12px}
+.dots{position:fixed;right:clamp(10px,2vw,28px);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:10px}
+.dots a{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.3}
+.dots a.on{opacity:1}
+.dots.dark a{background:var(--ink)}
+@media (max-width:820px){
+  section,section.flip{grid-template-columns:1fr;padding-top:96px;min-height:auto;gap:8px}
+  section.flip .copy{order:0}
+  .scene{height:340px}
+  .dots{display:none}
+  .ghost{margin-left:0;margin-top:12px}
+}
+@media (prefers-reduced-motion:reduce){.float{animation:none}html{scroll-behavior:auto}}
+"""
+
+HOME_JS = """// La moneda amarilla del ícono viaja de sección en sección al hacer scroll.
+(function () {
+  var coin = document.getElementById('coin'), top = document.getElementById('top'), dots = document.getElementById('dots');
+  var targets = [1, 2, 3, 4].map(function (i) { return document.querySelector('[data-coin="' + i + '"]'); });
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section'));
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function center(el) { var r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
+  function frame() {
+    var vh = innerHeight, cw = coin.offsetWidth, ch = coin.offsetHeight, p = 0;
+    sections.forEach(function (s, i) {
+      var r = s.getBoundingClientRect();
+      if (r.top <= vh * 0.5) p = i + Math.min(1, Math.max(0, (vh * 0.5 - r.top) / r.height));
+    });
+    p = Math.min(3, Math.max(0, p - 0.5));
+    var i = Math.floor(p), j = Math.min(3, i + 1), t = p - i;
+    if (reduce) t = Math.round(t);
+    var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    var a = center(targets[i]), b = center(targets[j]);
+    var x = a.x + (b.x - a.x) * e, y = a.y + (b.y - a.y) * e - Math.sin(Math.PI * e) * vh * 0.18;
+    var sa = +(targets[i].dataset.scale || 1), sb = +(targets[j].dataset.scale || 1), s = sa + (sb - sa) * e;
+    coin.style.transform = 'translate(' + (x - cw / 2) + 'px,' + (y - ch / 2) + 'px) rotate(' + (Math.sin(Math.PI * e) * -18) + 'deg) scale(' + s + ')';
+    var k = Math.min(3, Math.round(p)), dark = sections[k].dataset.dark === '1';
+    top.classList.toggle('dark', dark); dots.classList.toggle('dark', dark);
+    Array.prototype.forEach.call(dots.children, function (d, n) { d.classList.toggle('on', n === k); });
+    coin.classList.add('ready');
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+"""
+
+PAGE_CSS = SHARED_CSS + """
+body.page{background:var(--peri);font-size:17px;line-height:1.6}
+body.page .top{position:absolute}
+.band{background:radial-gradient(120% 120% at 85% 0%,#6DB3FF 0%,var(--blue1) 40%,var(--blue2) 100%);color:#fff;padding:120px 16px 120px}
+.band .inner,.sheetwrap{max-width:760px;margin:0 auto}
+.band .num{font-weight:200;font-size:clamp(56px,9vw,104px);line-height:.85;letter-spacing:-.04em;opacity:.9}
+.band h1{font-weight:800;letter-spacing:-.035em;line-height:1.02;font-size:clamp(36px,6vw,64px);margin-top:10px}
+.sheetwrap{margin-top:-80px;padding:0 16px 72px}
+.doc{background:#fff;border-radius:28px;box-shadow:0 30px 60px rgba(30,40,120,.14);padding:clamp(22px,4vw,44px)}
+.doc>h1:first-child{display:none}
+.doc h2{font-size:20px;letter-spacing:-.01em;margin:30px 0 8px}
+.doc p{margin:8px 0;color:#2A2E3D}
+.doc .lead{font-size:19px;color:var(--ink)}
+.doc .note,.doc .updated{color:var(--muted);font-size:14px}
+.doc a{color:var(--accent)}
+.doc .button{display:inline-block;background:var(--coin);color:var(--ink);text-decoration:none;padding:10px 20px;border-radius:999px;font-weight:800;margin:6px 0 0 6px;box-shadow:0 4px 0 var(--coin2)}
+.doc details{border-top:1px solid #E6E9F5;padding:14px 0}
+.doc summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.doc summary::-webkit-details-marker{display:none}
+.doc summary:after{content:"+";color:var(--accent);font-weight:400;font-size:22px;line-height:1}
+.doc details[open] summary:after{content:"−"}
+.doc code{font-size:15px}
+@media (prefers-color-scheme:dark){
+  body.page{background:#070C26}
+  .band{background:radial-gradient(120% 120% at 85% 0%,#2A4FB8 0%,#16297A 50%,var(--navy) 100%)}
+  .doc{background:#121A44;box-shadow:none;color:#EEF0F7}
+  .doc p{color:#C9CEE3}.doc .lead{color:#fff}.doc .note,.doc .updated{color:#9AA2C2}
+  .doc a{color:#9DB0FF}.doc details{border-color:#232C5E}.doc summary:after{color:#9DB0FF}
+}
+"""
+
+
 def page(lang: str, key: str, body: str, title: str) -> str:
     here = PATHS[key][lang]
     ui = UI[lang]
-    nav = "".join(
-        f'<a class="{"on" if k == key else ""}" href="{rel(here, PATHS[k][lang])}">{ui[k]}</a>'
-        for k in ("privacy", "support"))
-    langs = "".join(
-        f'<a href="{rel(here, PATHS[key][l])}" hreflang="{l}">{LANG_NAMES[l]}</a>' for l in ("es", "en", "pt"))
     updated = f'<p class="updated">{ui["updated"]}: {UPDATED[lang]}</p>' if key == "privacy" else ""
+    heading = re.search(r"<h1>(.*?)</h1>", body).group(1)
+    kicker = "" if heading == ui[key] else f'<div class="num">{ui[key]}</div>'
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -283,54 +581,14 @@ def page(lang: str, key: str, body: str, title: str) -> str:
 <link rel="icon" href="{rel(here, 'icon.png')}">
 <link rel="stylesheet" href="{rel(here, 'style.css')}">
 </head>
-<body><div class="wrap">
-<header><a class="brand" href="{rel(here, PATHS['home'][lang])}"><img src="{rel(here, 'icon.png')}" alt="">MyFinances</a><nav>{nav}</nav></header>
-<main>{body}{updated}</main>
-<p class="langs">{langs}</p>
-</div></body>
+<body class="page">
+{topbar(lang, key)}
+<div class="band"><div class="inner">{kicker}<h1>{heading}</h1></div></div>
+<div class="sheetwrap"><main class="doc">{body}{updated}</main></div>
+{footer(lang, key)}
+</body>
 </html>
 """
-
-
-HOME_BODY = {
-"es": """<h2>Qué hace</h2>
-<ul>
-<li>Reúne tus cuentas de ahorro, tarjetas de crédito, efectivo e inversiones, en pesos y en dólares (con la TRM oficial).</li>
-<li>Registra tus compras, transferencias y depósitos a partir de los avisos de tus bancos, para que no tengas que escribirlos.</li>
-<li>Importa los extractos en PDF de tus bancos y los concilia con tus movimientos.</li>
-<li>Presupuestos por categoría, pagos programados y avisos de fecha de pago de tus tarjetas.</li>
-</ul>
-<h2>Gmail (opcional)</h2>
-<p>Si conectas Gmail, MyFinances pide permiso de <strong>solo lectura</strong> (<code>gmail.readonly</code>) para leer, en tu teléfono, únicamente los correos de los remitentes de tus bancos (avisos de compras, transferencias, depósitos y extractos) y convertirlos en movimientos. Los datos de Gmail se procesan solo en tu teléfono: no se envían a ningún servidor, no se comparten, no se usan para publicidad ni para entrenar IA, y ninguna persona los lee. Puedes desconectar Gmail en Ajustes cuando quieras. Detalles en la <a href="privacidad/">política de privacidad</a>.</p>""",
-"en": """<h2>What it does</h2>
-<ul>
-<li>Brings together your savings accounts, credit cards, cash and investments, in Colombian pesos and US dollars (with the official exchange rate).</li>
-<li>Records your purchases, transfers and deposits from your banks' alert emails, so you don't have to type them.</li>
-<li>Imports your banks' PDF statements and reconciles them with your transactions.</li>
-<li>Budgets by category, scheduled payments and credit card due-date reminders.</li>
-</ul>
-<h2>Gmail (optional)</h2>
-<p>If you connect Gmail, MyFinances asks for <strong>read-only</strong> access (<code>gmail.readonly</code>) to read, on your phone, only the emails sent by your banks (purchase, transfer and deposit alerts and statements) and turn them into transactions. Gmail data is processed only on your phone: it is not sent to any server, not shared, not used for ads or to train AI, and no person reads it. You can disconnect Gmail in Settings at any time. Details in the <a href="privacy/">privacy policy</a>.</p>""",
-"pt": """<h2>O que faz</h2>
-<ul>
-<li>Reúne suas contas, cartões de crédito, dinheiro e investimentos, em pesos colombianos e dólares (com a taxa de câmbio oficial).</li>
-<li>Registra suas compras, transferências e depósitos a partir dos e-mails de alerta dos seus bancos, para você não precisar digitá-los.</li>
-<li>Importa os extratos em PDF dos seus bancos e os concilia com suas movimentações.</li>
-<li>Orçamentos por categoria, pagamentos programados e lembretes de vencimento dos cartões.</li>
-</ul>
-<h2>Gmail (opcional)</h2>
-<p>Se você conectar o Gmail, o MyFinances pede acesso <strong>somente leitura</strong> (<code>gmail.readonly</code>) para ler, no seu telefone, apenas os e-mails dos seus bancos (alertas de compras, transferências, depósitos e extratos) e transformá-los em movimentações. Os dados do Gmail são processados só no seu telefone: não são enviados a nenhum servidor, não são compartilhados, não são usados para publicidade nem para treinar IA, e nenhuma pessoa os lê. Você pode desconectar o Gmail nos Ajustes quando quiser. Detalhes na <a href="privacidade/">política de privacidade</a>.</p>""",
-}
-
-
-def home(lang: str) -> str:
-    ui = UI[lang]
-    here = PATHS["home"][lang]
-    body = f"""<div class="hero"><img src="{rel(here, 'icon.png')}" alt=""><h1>MyFinances</h1>
-<p class="lead">{ui['home_lead']}</p>
-<div class="links"><a class="button" href="{rel(here, PATHS['privacy'][lang])}">{ui['privacy']}</a><a class="button" href="{rel(here, PATHS['support'][lang])}">{ui['support']}</a></div></div>
-{HOME_BODY[lang]}"""
-    return page(lang, "home", body, "MyFinances")
 
 
 def write(path: str, html: str) -> None:
@@ -339,7 +597,8 @@ def write(path: str, html: str) -> None:
     target.write_text(html, encoding="utf-8")
 
 
-(ROOT / "style.css").write_text(CSS.strip() + "\n", encoding="utf-8")
+for name, text in (("style.css", PAGE_CSS), ("home.css", HOME_CSS), ("home.js", HOME_JS)):
+    (ROOT / name).write_text(text.strip() + "\n", encoding="utf-8")
 for lang in ("es", "en", "pt"):
     write(PATHS["home"][lang], home(lang))
     write(PATHS["privacy"][lang], page(lang, "privacy", PRIVACY[lang], f"MyFinances · {UI[lang]['privacy']}"))

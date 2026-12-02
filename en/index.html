@@ -6,22 +6,72 @@
 <title>MyFinances</title>
 <meta name="description" content="Your accounts, cards and investments in one place, kept up to date with your emails and statements.">
 <link rel="icon" href="../icon.png">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../home.css">
 </head>
-<body><div class="wrap">
-<header><a class="brand" href="../en/"><img src="../icon.png" alt="">MyFinances</a><nav><a class="" href="../en/privacy/">Privacy</a><a class="" href="../en/support/">Support</a></nav></header>
-<main><div class="hero"><img src="../icon.png" alt=""><h1>MyFinances</h1>
-<p class="lead">MyFinances is a personal finance app for iPhone and Android. Your data stays on your phone: no servers and no accounts to create.</p>
-<div class="links"><a class="button" href="../en/privacy/">Privacy</a><a class="button" href="../en/support/">Support</a></div></div>
-<h2>What it does</h2>
-<ul>
-<li>Brings together your savings accounts, credit cards, cash and investments, in Colombian pesos and US dollars (with the official exchange rate).</li>
-<li>Records your purchases, transfers and deposits from your banks' alert emails, so you don't have to type them.</li>
-<li>Imports your banks' PDF statements and reconciles them with your transactions.</li>
-<li>Budgets by category, scheduled payments and credit card due-date reminders.</li>
-</ul>
-<h2>Gmail (optional)</h2>
-<p>If you connect Gmail, MyFinances asks for <strong>read-only</strong> access (<code>gmail.readonly</code>) to read, on your phone, only the emails sent by your banks (purchase, transfer and deposit alerts and statements) and turn them into transactions. Gmail data is processed only on your phone: it is not sent to any server, not shared, not used for ads or to train AI, and no person reads it. You can disconnect Gmail in Settings at any time. Details in the <a href="privacy/">privacy policy</a>.</p></main>
-<p class="langs"><a href="../" hreflang="es">Español</a><a href="../en/" hreflang="en">English</a><a href="../pt/" hreflang="pt">Português</a></p>
-</div></body>
+<body class="home">
+<header class="top" id="top"><a class="brand" href="../en/"><img src="../icon.png" alt="">MyFinances</a><nav><a class="" href="../en/privacy/">Privacy</a><a class="" href="../en/support/">Support</a><span class="langs"><a class="lang" href="../" hreflang="es">ES</a><a class="lang on" href="../en/" hreflang="en">EN</a><a class="lang" href="../pt/" hreflang="pt">PT</a></span></nav></header>
+<nav class="dots" id="dots" aria-hidden="true"><a href="#s1"></a><a href="#s2"></a><a href="#s3"></a><a href="#s4"></a></nav>
+<div class="coin" id="coin" aria-hidden="true"></div>
+<main>
+<section class="s1" id="s1" data-dark="0">
+  <div class="copy">
+    <div class="num">01</div>
+    <h1>Your money,<br>in order.</h1>
+    <p>MyFinances is a personal finance app for iPhone and Android. Accounts, cards, cash and investments in one place, in Colombian pesos and US dollars (with the official exchange rate). Your data stays on your phone: no servers and no accounts to create.</p>
+    <a class="cta" href="https://apps.apple.com/co/app/myfinances-co/id6837031826">Download on the App Store</a><a class="cta ghost" href="#s2">How it works ↓</a>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <div class="stacks">
+      <div class="col float"><div class="pill"></div><div class="pill"></div></div>
+      <div class="col float"><div class="pill"></div><div class="pill"></div><div class="pill"></div></div>
+      <div class="col float"><div class="slot" data-coin="1"></div><div class="pill"></div><div class="pill"></div><div class="pill"></div></div>
+    </div>
+  </div>
+</section>
+<section class="s2 flip" id="s2" data-dark="1">
+  <div class="copy">
+    <div class="num">02</div>
+    <h2>No typing<br>needed.</h2>
+    <p>The purchase, transfer and deposit alerts your bank sends you turn into transactions on their own.</p>
+    <p>Connect Gmail or Outlook with read-only access. The app only looks for emails from your banks.</p>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <div class="flow">
+      <div class="card mail"><div class="from">Nequi</div><div class="subj">Tu comprobante de pago</div>
+        <div class="body">Pagaste con Nequi tu factura por $272.810 en Claro Móvil.</div></div>
+      <div class="arrow">↓</div>
+      <div class="card tx"><div class="ico">N</div>
+        <div class="what"><b>Claro Móvil</b><span>Nequi · today</span><br><span class="tag">From email</span></div>
+        <div class="amt">−$272.810</div><div class="badge" data-coin="2" data-scale=".5"></div></div>
+    </div>
+  </div>
+</section>
+<section class="s3" id="s3" data-dark="1">
+  <div class="copy">
+    <div class="num">03</div>
+    <h2>Statements<br>that add up.</h2>
+    <p>Import your bank's PDF statement and the app reconciles it with your transactions. Budgets by category, scheduled payments and reminders before your credit card due dates.</p>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <div class="sheet"><div class="pdf">PDF</div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="sheet"><div class="pdf">PDF</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="sheet"><div class="pdf">PDF · Statement</div><div class="line ok"><i>✓</i><s></s></div><div class="line ok"><i>✓</i><s></s></div><div class="line ok"><i>✓</i><s></s></div><div class="line ok" data-coin="3" data-scale=".7"><i>✓</i><s></s></div></div>
+  </div>
+</section>
+<section class="s4 flip" id="s4" data-dark="0">
+  <div class="copy">
+    <div class="num">04</div>
+    <h2>It stays<br>on your phone.</h2>
+    <p>No servers, no ads, no tracking. The developer can't see your accounts or transactions.</p>
+    <div class="chips"><span>No servers</span><span>No ads</span><span>Face ID</span><span>Encrypted backup</span></div>
+    <p class="fine"><strong>Gmail (optional).</strong> If you connect Gmail, MyFinances asks for <strong>read-only</strong> access (<code>gmail.readonly</code>) to read, on your phone, only the emails sent by your banks (purchase, transfer and deposit alerts and statements) and turn them into transactions. Gmail data is processed only on your phone: it is not sent to any server, not shared, not used for ads or to train AI, and no person reads it. You can disconnect Gmail in Settings at any time. Details in the <a href="../en/privacy/">privacy policy</a>.</p>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <div class="phone"><div class="lock" data-coin="4" data-scale=".6"></div></div>
+  </div>
+</section>
+</main>
+<footer class="foot"><a class="brand" href="../en/"><img src="../icon.png" alt="">MyFinances</a><div class="links"><a href="../en/privacy/">Privacy</a><a href="../en/support/">Support</a><a href="../" hreflang="es">Español</a><a href="../en/" hreflang="en">English</a><a href="../pt/" hreflang="pt">Português</a></div><span class="made">Made in Colombia</span></footer>
+<script src="../home.js"></script>
+</body>
 </html>

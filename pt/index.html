@@ -6,22 +6,72 @@
 <title>MyFinances</title>
 <meta name="description" content="Suas contas, cartões e investimentos em um só lugar, atualizados com seus e-mails e extratos.">
 <link rel="icon" href="../icon.png">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../home.css">
 </head>
-<body><div class="wrap">
-<header><a class="brand" href="../pt/"><img src="../icon.png" alt="">MyFinances</a><nav><a class="" href="../pt/privacidade/">Privacidade</a><a class="" href="../pt/suporte/">Suporte</a></nav></header>
-<main><div class="hero"><img src="../icon.png" alt=""><h1>MyFinances</h1>
-<p class="lead">MyFinances é um app de finanças pessoais para iPhone e Android. Seus dados ficam no seu telefone: sem servidores e sem contas para criar.</p>
-<div class="links"><a class="button" href="../pt/privacidade/">Privacidade</a><a class="button" href="../pt/suporte/">Suporte</a></div></div>
-<h2>O que faz</h2>
-<ul>
-<li>Reúne suas contas, cartões de crédito, dinheiro e investimentos, em pesos colombianos e dólares (com a taxa de câmbio oficial).</li>
-<li>Registra suas compras, transferências e depósitos a partir dos e-mails de alerta dos seus bancos, para você não precisar digitá-los.</li>
-<li>Importa os extratos em PDF dos seus bancos e os concilia com suas movimentações.</li>
-<li>Orçamentos por categoria, pagamentos programados e lembretes de vencimento dos cartões.</li>
-</ul>
-<h2>Gmail (opcional)</h2>
-<p>Se você conectar o Gmail, o MyFinances pede acesso <strong>somente leitura</strong> (<code>gmail.readonly</code>) para ler, no seu telefone, apenas os e-mails dos seus bancos (alertas de compras, transferências, depósitos e extratos) e transformá-los em movimentações. Os dados do Gmail são processados só no seu telefone: não são enviados a nenhum servidor, não são compartilhados, não são usados para publicidade nem para treinar IA, e nenhuma pessoa os lê. Você pode desconectar o Gmail nos Ajustes quando quiser. Detalhes na <a href="privacidade/">política de privacidade</a>.</p></main>
-<p class="langs"><a href="../" hreflang="es">Español</a><a href="../en/" hreflang="en">English</a><a href="../pt/" hreflang="pt">Português</a></p>
-</div></body>
+<body class="home">
+<header class="top" id="top"><a class="brand" href="../pt/"><img src="../icon.png" alt="">MyFinances</a><nav><a class="" href="../pt/privacidade/">Privacidade</a><a class="" href="../pt/suporte/">Suporte</a><span class="langs"><a class="lang" href="../" hreflang="es">ES</a><a class="lang" href="../en/" hreflang="en">EN</a><a class="lang on" href="../pt/" hreflang="pt">PT</a></span></nav></header>
+<nav class="dots" id="dots" aria-hidden="true"><a href="#s1"></a><a href="#s2"></a><a href="#s3"></a><a href="#s4"></a></nav>
+<div class="coin" id="coin" aria-hidden="true"></div>
+<main>
+<section class="s1" id="s1" data-dark="0">
+  <div class="copy">
+    <div class="num">01</div>
+    <h1>Seu dinheiro,<br>em ordem.</h1>
+    <p>MyFinances é um app de finanças pessoais para iPhone e Android. Contas, cartões, dinheiro e investimentos em um só lugar, em pesos colombianos e dólares (com a taxa de câmbio oficial). Seus dados ficam no seu telefone: sem servidores e sem contas para criar.</p>
+    <a class="cta" href="https://apps.apple.com/co/app/myfinances-co/id6837031826">Baixe na App Store</a><a class="cta ghost" href="#s2">Como funciona ↓</a>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <div class="stacks">
+      <div class="col float"><div class="pill"></div><div class="pill"></div></div>
+      <div class="col float"><div class="pill"></div><div class="pill"></div><div class="pill"></div></div>
+      <div class="col float"><div class="slot" data-coin="1"></div><div class="pill"></div><div class="pill"></div><div class="pill"></div></div>
+    </div>
+  </div>
+</section>
+<section class="s2 flip" id="s2" data-dark="1">
+  <div class="copy">
+    <div class="num">02</div>
+    <h2>Sem digitar<br>nada.</h2>
+    <p>Os alertas de compras, transferências e depósitos que seu banco envia viram movimentações sozinhos.</p>
+    <p>Conecte o Gmail ou o Outlook com acesso somente leitura. O app procura apenas os e-mails dos seus bancos.</p>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <div class="flow">
+      <div class="card mail"><div class="from">Nequi</div><div class="subj">Tu comprobante de pago</div>
+        <div class="body">Pagaste con Nequi tu factura por $272.810 en Claro Móvil.</div></div>
+      <div class="arrow">↓</div>
+      <div class="card tx"><div class="ico">N</div>
+        <div class="what"><b>Claro Móvil</b><span>Nequi · hoje</span><br><span class="tag">Do e-mail</span></div>
+        <div class="amt">−$272.810</div><div class="badge" data-coin="2" data-scale=".5"></div></div>
+    </div>
+  </div>
+</section>
+<section class="s3" id="s3" data-dark="1">
+  <div class="copy">
+    <div class="num">03</div>
+    <h2>Extratos<br>que batem.</h2>
+    <p>Importe o PDF do seu banco e o app o concilia com suas movimentações. Orçamentos por categoria, pagamentos programados e lembrete antes do vencimento dos cartões.</p>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <div class="sheet"><div class="pdf">PDF</div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="sheet"><div class="pdf">PDF</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="sheet"><div class="pdf">PDF · Extrato</div><div class="line ok"><i>✓</i><s></s></div><div class="line ok"><i>✓</i><s></s></div><div class="line ok"><i>✓</i><s></s></div><div class="line ok" data-coin="3" data-scale=".7"><i>✓</i><s></s></div></div>
+  </div>
+</section>
+<section class="s4 flip" id="s4" data-dark="0">
+  <div class="copy">
+    <div class="num">04</div>
+    <h2>Fica<br>no seu telefone.</h2>
+    <p>Sem servidores, sem publicidade, sem rastreamento. O desenvolvedor não pode ver suas contas nem suas movimentações.</p>
+    <div class="chips"><span>Sem servidores</span><span>Sem anúncios</span><span>Face ID</span><span>Backup criptografado</span></div>
+    <p class="fine"><strong>Gmail (opcional).</strong> Se você conectar o Gmail, o MyFinances pede acesso <strong>somente leitura</strong> (<code>gmail.readonly</code>) para ler, no seu telefone, apenas os e-mails dos seus bancos (alertas de compras, transferências, depósitos e extratos) e transformá-los em movimentações. Os dados do Gmail são processados só no seu telefone: não são enviados a nenhum servidor, não são compartilhados, não são usados para publicidade nem para treinar IA, e nenhuma pessoa os lê. Você pode desconectar o Gmail nos Ajustes quando quiser. Detalhes na <a href="../pt/privacidade/">política de privacidade</a>.</p>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <div class="phone"><div class="lock" data-coin="4" data-scale=".6"></div></div>
+  </div>
+</section>
+</main>
+<footer class="foot"><a class="brand" href="../pt/"><img src="../icon.png" alt="">MyFinances</a><div class="links"><a href="../pt/privacidade/">Privacidade</a><a href="../pt/suporte/">Suporte</a><a href="../" hreflang="es">Español</a><a href="../en/" hreflang="en">English</a><a href="../pt/" hreflang="pt">Português</a></div><span class="made">Feito na Colômbia</span></footer>
+<script src="../home.js"></script>
+</body>
 </html>
