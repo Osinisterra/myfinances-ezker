@@ -534,43 +534,110 @@ HOME_JS = """// La moneda amarilla del ícono viaja de sección en sección al h
 """
 
 PAGE_CSS = SHARED_CSS + """
-body.page{background:var(--peri);font-size:17px;line-height:1.6}
+body.page{background:var(--peri);font-size:17px;line-height:1.65}
 body.page .top{position:absolute}
-.band{background:radial-gradient(120% 120% at 85% 0%,#6DB3FF 0%,var(--blue1) 40%,var(--blue2) 100%);color:#fff;padding:120px 16px 120px}
-.band .inner,.sheetwrap{max-width:760px;margin:0 auto}
-.band .num{font-weight:200;font-size:clamp(56px,9vw,104px);line-height:.85;letter-spacing:-.04em;opacity:.9}
-.band h1{font-weight:800;letter-spacing:-.035em;line-height:1.02;font-size:clamp(36px,6vw,64px);margin-top:10px}
-.sheetwrap{margin-top:-80px;padding:0 16px 72px}
-.doc{background:#fff;border-radius:28px;box-shadow:0 30px 60px rgba(30,40,120,.14);padding:clamp(22px,4vw,44px)}
-.doc>h1:first-child{display:none}
-.doc h2{font-size:20px;letter-spacing:-.01em;margin:30px 0 8px}
-.doc p{margin:8px 0;color:#2A2E3D}
-.doc .lead{font-size:19px;color:var(--ink)}
-.doc .note,.doc .updated{color:var(--muted);font-size:14px}
-.doc a{color:var(--accent)}
-.doc .button{display:inline-block;background:var(--coin);color:var(--ink);text-decoration:none;padding:10px 20px;border-radius:999px;font-weight:800;margin:6px 0 0 6px;box-shadow:0 4px 0 var(--coin2)}
-.doc details{border-top:1px solid #E6E9F5;padding:14px 0}
-.doc summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
-.doc summary::-webkit-details-marker{display:none}
-.doc summary:after{content:"+";color:var(--accent);font-weight:400;font-size:22px;line-height:1}
-.doc details[open] summary:after{content:"−"}
-.doc code{font-size:15px}
+.band{background:radial-gradient(120% 140% at 85% 0%,#6DB3FF 0%,var(--blue1) 40%,var(--blue2) 100%);color:#fff;padding:118px 0 112px;position:relative;overflow:hidden}
+.band:after{content:"";position:absolute;right:clamp(16px,8vw,140px);bottom:96px;width:150px;height:56px;border-radius:999px;background:linear-gradient(180deg,#FFE58F,var(--coin) 50%,#F0BA3A);box-shadow:0 8px 0 var(--coin2),0 18px 30px rgba(60,30,0,.25);transform:rotate(-8deg);opacity:.95}
+.wide{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.band .num{font-weight:200;font-size:clamp(48px,7vw,92px);line-height:.85;letter-spacing:-.04em;opacity:.85}
+.band h1{font-weight:800;letter-spacing:-.035em;line-height:1.02;font-size:clamp(36px,5.5vw,64px);margin-top:10px}
+.band p{margin-top:14px;font-size:18px;opacity:.85;max-width:36em}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px;align-items:start;margin-top:-64px;padding-bottom:80px;position:relative}
+.side{position:sticky;top:20px;display:flex;flex-direction:column;gap:16px}
+.box{background:#fff;border-radius:24px;box-shadow:0 20px 44px rgba(30,40,120,.12);padding:22px}
+.box h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.toc a{display:flex;gap:10px;align-items:baseline;padding:7px 10px;margin:0 -10px;border-radius:12px;text-decoration:none;color:#2A2E3D;font-size:15px;line-height:1.35}
+.toc a b{font-weight:300;color:var(--accent);font-size:13px;min-width:20px}
+.toc a:hover{background:var(--peri)}
+.toc a.on{background:var(--peri);color:var(--accent);font-weight:600}
+.box .updated{font-size:13px;color:var(--muted)}
+.contact p{font-size:15px;color:#2A2E3D;margin-bottom:14px}
+.contact .note{font-size:13px;color:var(--muted);margin:14px 0 0}
+.button{display:inline-block;background:var(--coin);color:var(--ink);text-decoration:none;padding:11px 20px;border-radius:999px;font-weight:800;box-shadow:0 4px 0 var(--coin2);transition:transform .15s}
+.button:hover{transform:translateY(-2px)}
+.content{display:flex;flex-direction:column;gap:16px;min-width:0}
+.callout{background:linear-gradient(135deg,#fff 0%,#F4F6FF 100%);border-radius:24px;padding:26px 28px;box-shadow:0 20px 44px rgba(30,40,120,.12);font-size:19px;line-height:1.55;border-left:6px solid var(--accent)}
+.block{background:#fff;border-radius:24px;padding:28px clamp(22px,3vw,40px);box-shadow:0 10px 30px rgba(30,40,120,.07);scroll-margin-top:20px}
+.block h2{display:flex;align-items:baseline;gap:14px;font-size:clamp(21px,2vw,25px);letter-spacing:-.02em;line-height:1.2;margin-bottom:10px}
+.block h2 b{font-weight:200;font-size:1.5em;color:var(--accent);letter-spacing:-.04em;line-height:.8}
+.block p{color:#2A2E3D;max-width:46em}
+.block p+p{margin-top:12px}
+.content a{color:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.faq{background:#fff;border-radius:20px;box-shadow:0 10px 30px rgba(30,40,120,.07);padding:0 24px;transition:box-shadow .2s}
+.faq[open]{box-shadow:0 20px 44px rgba(30,40,120,.13)}
+.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:var(--peri);color:var(--accent);display:grid;place-items:center;font-size:20px;font-weight:500;transition:transform .2s}
+.faq[open] summary:after{transform:rotate(45deg)}
+.faq p{padding:0 0 22px;color:#2A2E3D;max-width:46em}
+.content .m{display:none;font-size:13px;color:var(--muted);margin:8px 6px 0}
+code{font-size:.9em}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;margin-top:-56px}
+  .side{position:static}
+  .toc{display:none}
+  .side.priv{display:none}
+  .content .m{display:block}
+  .band:after{width:84px;height:32px;bottom:auto;top:96px}
+}
 @media (prefers-color-scheme:dark){
   body.page{background:#070C26}
-  .band{background:radial-gradient(120% 120% at 85% 0%,#2A4FB8 0%,#16297A 50%,var(--navy) 100%)}
-  .doc{background:#121A44;box-shadow:none;color:#EEF0F7}
-  .doc p{color:#C9CEE3}.doc .lead{color:#fff}.doc .note,.doc .updated{color:#9AA2C2}
-  .doc a{color:#9DB0FF}.doc details{border-color:#232C5E}.doc summary:after{color:#9DB0FF}
+  .band{background:radial-gradient(120% 140% at 85% 0%,#2A4FB8 0%,#16297A 50%,var(--navy) 100%)}
+  .box,.block,.faq{background:#121A44;box-shadow:none}
+  .callout{background:linear-gradient(135deg,#17205A,#121A44);box-shadow:none;color:#fff}
+  .toc a,.contact p,.block p,.faq p{color:#C9CEE3}
+  .toc a:hover,.toc a.on{background:#1C2766}
+  .toc a.on,.toc a b,.block h2 b,.content a{color:#9DB0FF}
+  .box h3,.box .updated,.contact .note{color:#9AA2C2}
+  .faq summary,.block h2,.block strong{color:#fff}
+  .faq summary:after{background:#1C2766;color:#9DB0FF}
 }
 """
+
+PAGE_UI = {
+    "es": {"toc": "En esta página", "privacy_sub": "Qué datos usa MyFinances y dónde se quedan.", "support_sub": "Escríbenos o busca tu respuesta aquí.", "contact": "Contacto"},
+    "en": {"toc": "On this page", "privacy_sub": "What data MyFinances uses and where it stays.", "support_sub": "Write to us or find your answer here.", "contact": "Contact"},
+    "pt": {"toc": "Nesta página", "privacy_sub": "Quais dados o MyFinances usa e onde eles ficam.", "support_sub": "Fale conosco ou encontre sua resposta aqui.", "contact": "Contato"},
+}
+
+SCROLLSPY = """<script>
+(function(){var l=[].slice.call(document.querySelectorAll('.toc a'));if(!l.length||!('IntersectionObserver' in window))return;
+var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-20% 0px -70% 0px'});
+l.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)o.observe(s)})})();
+</script>"""
 
 
 def page(lang: str, key: str, body: str, title: str) -> str:
     here = PATHS[key][lang]
-    ui = UI[lang]
-    updated = f'<p class="updated">{ui["updated"]}: {UPDATED[lang]}</p>' if key == "privacy" else ""
+    ui, pui = UI[lang], PAGE_UI[lang]
     heading = re.search(r"<h1>(.*?)</h1>", body).group(1)
+    body = re.sub(r"\s*<h1>.*?</h1>\s*", "", body, count=1)
     kicker = "" if heading == ui[key] else f'<div class="num">{ui[key]}</div>'
+    script = ""
+    if key == "privacy":
+        lead = re.search(r'<p class="lead">(.*?)</p>', body, re.S).group(1)
+        body = re.sub(r'\s*<p class="lead">.*?</p>', "", body, count=1, flags=re.S)
+        chunks = re.split(r"<h2>(.*?)</h2>", body)[1:]
+        blocks, toc = [], []
+        for n, (h, content) in enumerate(zip(chunks[0::2], chunks[1::2]), 1):
+            toc.append(f'<a href="#s{n}"><b>{n:02d}</b>{h}</a>')
+            blocks.append(f'<section class="block" id="s{n}"><h2><b>{n:02d}</b>{h}</h2>{content.strip()}</section>')
+        side = (f'<div class="box toc"><h3>{pui["toc"]}</h3>{"".join(toc)}</div>'
+                f'<div class="box"><p class="updated">{ui["updated"]}: {UPDATED[lang]}</p></div>')
+        main = f'<div class="callout">{lead}</div>' + "".join(blocks) + f'<p class="m">{ui["updated"]}: {UPDATED[lang]}</p>'
+        sub = pui["privacy_sub"]
+        script = SCROLLSPY
+    else:
+        lead = re.search(r'<p class="lead">(.*?)</p>', body, re.S).group(1)
+        note = re.search(r'<p class="note">(.*?)</p>', body, re.S).group(1)
+        body = re.sub(r'\s*<p class="(lead|note)">.*?</p>', "", body, flags=re.S)
+        faq_h = re.search(r"<h2>(.*?)</h2>", body).group(1)
+        items = re.findall(r"<details>.*?</details>", body, re.S)
+        lead = lead.replace('<a class="button"', '</p><p><a class="button"')
+        side = f'<div class="box contact"><h3>{pui["contact"]}</h3><p>{lead}</p><p class="note">{note}</p></div>'
+        main = f'<h2 class="sr">{faq_h}</h2>' + "".join(i.replace("<details>", '<details class="faq">') for i in items)
+        sub = pui["support_sub"]
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -583,9 +650,10 @@ def page(lang: str, key: str, body: str, title: str) -> str:
 </head>
 <body class="page">
 {topbar(lang, key)}
-<div class="band"><div class="inner">{kicker}<h1>{heading}</h1></div></div>
-<div class="sheetwrap"><main class="doc">{body}{updated}</main></div>
+<div class="band"><div class="wide">{kicker}<h1>{heading}</h1><p>{sub}</p></div></div>
+<div class="wide layout"><aside class="side{' priv' if key == 'privacy' else ''}">{side}</aside><main class="content">{main}</main></div>
 {footer(lang, key)}
+{script}
 </body>
 </html>
 """
