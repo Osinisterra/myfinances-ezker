@@ -177,11 +177,17 @@ SUPPORT = {
 <p class="note">O escribe a {EMAIL}. No incluyas datos personales, números de cuenta ni capturas con tus saldos.</p>
 
 <h2>Preguntas frecuentes</h2>
-<details><summary>¿Qué bancos funcionan?</summary><p>Por ahora Bancolombia: correos de compras y transferencias, y extractos de ahorros y tarjetas de crédito. También puedes registrar movimientos a mano, incluido el efectivo.</p></details>
-<details><summary>¿Cómo importo un extracto?</summary><p>Comparte el PDF del extracto con MyFinances desde Archivos o Correo, o usa el botón de importar dentro de la app. Si el PDF tiene clave, la app te la pide y puede guardarla en el Llavero.</p></details>
-<details><summary>¿La app puede leer mi correo sin permiso?</summary><p>No. Solo después de que conectes tu cuenta, con acceso de solo lectura, y únicamente los correos de tu banco. Puedes desconectarlo desde Ajustes.</p></details>
-<details><summary>¿Cómo paso mis datos a otro iPhone?</summary><p>Con iCloud activo se sincronizan solos. También puedes ir a Ajustes → Datos → Respaldo completo, guardar el archivo y restaurarlo en el otro iPhone.</p></details>
-<details><summary>¿Necesito la inteligencia artificial?</summary><p>No. Es opcional y está apagada por defecto. Sirve para clasificar los movimientos que la app no reconoce.</p></details>
+<details><summary>¿En qué teléfonos funciona?</summary><p>En iPhone, desde la App Store. La versión para Android está en camino.</p></details>
+<details><summary>¿Qué bancos funcionan?</summary><p>Los principales bancos de Colombia: Bancolombia, Nequi, Davivienda, Nu, BBVA, Banco de Bogotá, Lulo Bank, Banco Falabella, Banco Caja Social, AV Villas y Banco de Occidente. Los avisos que la app ya conoce entran solos; los demás quedan “por revisar” para registrarlos con un toque. La lista de bancos se actualiza sola, sin actualizar la app.</p></details>
+<details><summary>¿Cómo entran mis movimientos?</summary><p>De cuatro formas: los correos de tu banco (Gmail u Outlook), las notificaciones de tu banco (en Android), los extractos en PDF y a mano, incluido el efectivo.</p></details>
+<details><summary>¿Puedo conectar Gmail y Outlook al mismo tiempo?</summary><p>Sí. En Ajustes → Correo conecta los dos; la app revisa cada uno por separado y un mismo movimiento no se duplica.</p></details>
+<details><summary>¿La app puede leer mi correo sin permiso?</summary><p>No. Solo después de que conectes tu cuenta, con acceso de solo lectura, y únicamente los correos de los bancos. Tu clave la escribes en la página de Google o Microsoft, nunca en la app. Puedes desconectarlo desde Ajustes → Correo.</p></details>
+<details><summary>¿Qué es “Por revisar”?</summary><p>Son avisos o correos del banco que la app no entendió del todo. Tócalos y regístralos a mano: la app aprende esa forma y las siguientes veces entran solas a la cuenta que elegiste.</p></details>
+<details><summary>¿Qué es “Compartir formato”?</summary><p>Después de registrar a mano un aviso nuevo, la app te pregunta si quieres enviarnos su forma, sin montos, números, nombres ni comercios, para que la app lo reconozca para todos. Es opcional y puedes decir “No volver a preguntar”. Lo que viene de Gmail nunca se comparte.</p></details>
+<details><summary>¿Cómo importo un extracto?</summary><p>Comparte el PDF del extracto con MyFinances desde Archivos o Correo, o usa el botón de importar dentro de la app. Si el PDF tiene clave, la app te la pide y la guarda cifrada en el teléfono. Si lo autorizas, también lee los extractos que llegan a tu correo.</p></details>
+<details><summary>¿Cómo funcionan las alertas de dólar?</summary><p>En Inversiones → Dólar hoy → Alertas, elige si quieres que te avisemos cuando la TRM suba de un valor, baje de otro o cambie más de un porcentaje en el día. Se revisan al abrir la app y varias veces al día, y cada alerta avisa una vez por día.</p></details>
+<details><summary>¿Cómo paso mis datos a otro iPhone?</summary><p>Con iCloud activo se sincronizan solos. También puedes ir a Ajustes → Datos → Respaldo completo, guardar el archivo y restaurarlo en el otro teléfono.</p></details>
+<details><summary>¿La app usa inteligencia artificial?</summary><p>Solo la de Apple que funciona dentro de tu iPhone, para leer extractos que ningún lector reconoce. Todo ocurre en el teléfono: no se envía nada a ningún servidor.</p></details>
 <details><summary>¿Cómo borro todo?</summary><p>Mira la sección “Borrar tus datos” de la <a href="../privacidad/">política de privacidad</a>.</p></details>
 """,
 "en": f"""
@@ -190,12 +196,18 @@ SUPPORT = {
 <p class="note">Or write to {EMAIL}. Don't include personal data, account numbers or screenshots showing your balances.</p>
 
 <h2>Frequently asked questions</h2>
-<details><summary>Which banks are supported?</summary><p>Bancolombia for now: purchase and transfer emails, plus savings and credit card statements. You can also add transactions by hand, including cash.</p></details>
-<details><summary>How do I import a statement?</summary><p>Share the statement PDF with MyFinances from Files or Mail, or use the import button inside the app. If the PDF is password-protected, the app asks for it and can save it in the Keychain.</p></details>
-<details><summary>Can the app read my email without permission?</summary><p>No. Only after you connect your account, with read-only access, and only your bank's emails. You can disconnect it in Settings.</p></details>
-<details><summary>How do I move my data to another iPhone?</summary><p>With iCloud on, it syncs automatically. You can also go to Settings → Data → Full backup, save the file and restore it on the other iPhone.</p></details>
-<details><summary>Do I need the AI?</summary><p>No. It's optional and off by default. It helps categorize transactions the app doesn't recognize.</p></details>
-<details><summary>How do I delete everything?</summary><p>See “Deleting your data” in the <a href="../privacy/">privacy policy</a>.</p></details>
+<details><summary>Which phones does it work on?</summary><p>iPhone, from the App Store. The Android version is on its way.</p></details>
+<details><summary>Which banks work?</summary><p>Colombia's main banks: Bancolombia, Nequi, Davivienda, Nu, BBVA, Banco de Bogotá, Lulo Bank, Banco Falabella, Banco Caja Social, AV Villas and Banco de Occidente. Alerts the app already knows are added automatically; the rest stay “to review” so you can record them with one tap. The bank list updates by itself, without updating the app.</p></details>
+<details><summary>How do my transactions get in?</summary><p>Four ways: your bank's emails (Gmail or Outlook), your bank's notifications (on Android), PDF statements, and by hand, including cash.</p></details>
+<details><summary>Can I connect Gmail and Outlook at the same time?</summary><p>Yes. In Settings → Email connect both; the app checks each one separately and the same transaction is never duplicated.</p></details>
+<details><summary>Can the app read my email without permission?</summary><p>No. Only after you connect your account, with read-only access, and only the banks' emails. You type your password on Google's or Microsoft's page, never in the app. You can disconnect it from Settings → Email.</p></details>
+<details><summary>What is “To review”?</summary><p>Bank alerts or emails the app didn't fully understand. Tap them and record them by hand: the app learns that format and next time they go straight to the account you chose.</p></details>
+<details><summary>What is “Share format”?</summary><p>After you record a new alert by hand, the app asks if you want to send us its format, without amounts, numbers, names or merchants, so the app recognizes it for everyone. It's optional and you can choose “Don't ask again”. Anything from Gmail is never shared.</p></details>
+<details><summary>How do I import a statement?</summary><p>Share the statement PDF with MyFinances from Files or Mail, or use the import button in the app. If the PDF has a password, the app asks for it and stores it encrypted on the phone. If you allow it, it also reads the statements that arrive in your email.</p></details>
+<details><summary>How do dollar alerts work?</summary><p>In Investments → Dollar today → Alerts, choose whether to be notified when the exchange rate (TRM) goes above a value, drops below another, or moves more than a percentage in a day. They're checked when you open the app and several times a day, and each alert notifies once a day.</p></details>
+<details><summary>How do I move my data to another iPhone?</summary><p>With iCloud on, it syncs by itself. You can also go to Settings → Data → Full backup, save the file and restore it on the other phone.</p></details>
+<details><summary>Does the app use artificial intelligence?</summary><p>Only Apple's on-device AI on your iPhone, to read statements no reader recognizes. Everything happens on the phone: nothing is sent to any server.</p></details>
+<details><summary>How do I delete everything?</summary><p>See the “Delete your data” section of the <a href="../privacy/">privacy policy</a>.</p></details>
 """,
 "pt": f"""
 <h1>Suporte</h1>
@@ -203,12 +215,18 @@ SUPPORT = {
 <p class="note">Ou escreva para {EMAIL}. Não inclua dados pessoais, números de conta nem capturas com seus saldos.</p>
 
 <h2>Perguntas frequentes</h2>
-<details><summary>Quais bancos funcionam?</summary><p>Por enquanto o Bancolombia: e-mails de compras e transferências, e extratos de poupança e cartão de crédito. Você também pode registrar movimentações à mão, inclusive dinheiro em espécie.</p></details>
-<details><summary>Como importo um extrato?</summary><p>Compartilhe o PDF do extrato com o MyFinances pelo app Arquivos ou Mail, ou use o botão de importar no app. Se o PDF tiver senha, o app pede e pode guardá-la nas Chaves.</p></details>
-<details><summary>O app pode ler meu e-mail sem permissão?</summary><p>Não. Só depois que você conectar sua conta, com acesso somente leitura, e apenas os e-mails do seu banco. Você pode desconectar nos Ajustes.</p></details>
-<details><summary>Como passo meus dados para outro iPhone?</summary><p>Com o iCloud ativo, sincronizam sozinhos. Você também pode ir em Ajustes → Dados → Backup completo, salvar o arquivo e restaurá-lo no outro iPhone.</p></details>
-<details><summary>Preciso da inteligência artificial?</summary><p>Não. É opcional e vem desativada. Serve para classificar movimentações que o app não reconhece.</p></details>
-<details><summary>Como apago tudo?</summary><p>Veja “Apagar seus dados” na <a href="../privacidade/">política de privacidade</a>.</p></details>
+<details><summary>Em quais celulares funciona?</summary><p>No iPhone, pela App Store. A versão para Android está a caminho.</p></details>
+<details><summary>Quais bancos funcionam?</summary><p>Os principais bancos da Colômbia: Bancolombia, Nequi, Davivienda, Nu, BBVA, Banco de Bogotá, Lulo Bank, Banco Falabella, Banco Caja Social, AV Villas e Banco de Occidente. Os avisos que o app já conhece entram sozinhos; os demais ficam “para revisar” para você registrá-los com um toque. A lista de bancos se atualiza sozinha, sem atualizar o app.</p></details>
+<details><summary>Como entram minhas movimentações?</summary><p>De quatro formas: os e-mails do seu banco (Gmail ou Outlook), as notificações do seu banco (no Android), os extratos em PDF e à mão, incluindo dinheiro em espécie.</p></details>
+<details><summary>Posso conectar Gmail e Outlook ao mesmo tempo?</summary><p>Sim. Em Ajustes → E-mail conecte os dois; o app verifica cada um separadamente e uma mesma movimentação não é duplicada.</p></details>
+<details><summary>O app pode ler meu e-mail sem permissão?</summary><p>Não. Só depois que você conectar sua conta, com acesso somente leitura, e apenas os e-mails dos bancos. Sua senha você digita na página do Google ou da Microsoft, nunca no app. Você pode desconectar em Ajustes → E-mail.</p></details>
+<details><summary>O que é “Para revisar”?</summary><p>São avisos ou e-mails do banco que o app não entendeu totalmente. Toque neles e registre à mão: o app aprende esse formato e, nas próximas vezes, eles entram sozinhos na conta que você escolheu.</p></details>
+<details><summary>O que é “Compartilhar formato”?</summary><p>Depois que você registra à mão um aviso novo, o app pergunta se você quer nos enviar o formato dele, sem valores, números, nomes nem estabelecimentos, para que o app o reconheça para todos. É opcional e você pode escolher “Não perguntar de novo”. O que vem do Gmail nunca é compartilhado.</p></details>
+<details><summary>Como importo um extrato?</summary><p>Compartilhe o PDF do extrato com o MyFinances pelo Arquivos ou Mail, ou use o botão de importar no app. Se o PDF tiver senha, o app a pede e a guarda criptografada no telefone. Se você autorizar, ele também lê os extratos que chegam ao seu e-mail.</p></details>
+<details><summary>Como funcionam os alertas do dólar?</summary><p>Em Investimentos → Dólar hoje → Alertas, escolha ser avisado quando a TRM subir de um valor, cair abaixo de outro ou mudar mais de uma porcentagem no dia. Eles são verificados ao abrir o app e várias vezes ao dia, e cada alerta avisa uma vez por dia.</p></details>
+<details><summary>Como passo meus dados para outro iPhone?</summary><p>Com o iCloud ativo, eles se sincronizam sozinhos. Você também pode ir em Ajustes → Dados → Backup completo, salvar o arquivo e restaurá-lo no outro telefone.</p></details>
+<details><summary>O app usa inteligência artificial?</summary><p>Só a da Apple que funciona dentro do seu iPhone, para ler extratos que nenhum leitor reconhece. Tudo acontece no telefone: nada é enviado a nenhum servidor.</p></details>
+<details><summary>Como apago tudo?</summary><p>Veja a seção “Apagar seus dados” da <a href="../privacidade/">política de privacidade</a>.</p></details>
 """,
 }
 
