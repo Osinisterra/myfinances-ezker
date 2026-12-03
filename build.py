@@ -241,6 +241,7 @@ APP_STORE = "https://apps.apple.com/co/app/myfinances-co/id6837031826"
 # Textos de la página principal. El párrafo de Gmail lo exige la verificación de Google: no quitarlo.
 HOME = {
 "es": {
+    "title": "App de finanzas personales",
     "h1": "Tu plata,<br>en orden.",
     "p1": "MyFinances es una app de finanzas personales para iPhone y Android. Cuentas, tarjetas, efectivo e inversiones en un solo lugar, en pesos y en dólares (con la TRM oficial). Tus datos se quedan en tu teléfono: sin servidores y sin cuentas que crear.",
     "cta": "Descárgala en el App Store", "how": "Cómo funciona ↓",
@@ -258,6 +259,7 @@ HOME = {
     "made": "Hecho en Colombia",
 },
 "en": {
+    "title": "Personal finance app",
     "h1": "Your money,<br>in order.",
     "p1": "MyFinances is a personal finance app for iPhone and Android. Accounts, cards, cash and investments in one place, in Colombian pesos and US dollars (with the official exchange rate). Your data stays on your phone: no servers and no accounts to create.",
     "cta": "Download on the App Store", "how": "How it works ↓",
@@ -275,6 +277,7 @@ HOME = {
     "made": "Made in Colombia",
 },
 "pt": {
+    "title": "App de finanças pessoais",
     "h1": "Seu dinheiro,<br>em ordem.",
     "p1": "MyFinances é um app de finanças pessoais para iPhone e Android. Contas, cartões, dinheiro e investimentos em um só lugar, em pesos colombianos e dólares (com a taxa de câmbio oficial). Seus dados ficam no seu telefone: sem servidores e sem contas para criar.",
     "cta": "Baixe na App Store", "how": "Como funciona ↓",
@@ -327,7 +330,7 @@ def home(lang: str) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MyFinances</title>
+<title>MyFinances · {HOME[lang]['title']}</title>
 <meta name="description" content="{UI[lang]['tagline']}">
 <link rel="icon" href="{rel(here, 'icon.png')}">
 <link rel="stylesheet" href="{rel(here, 'home.css')}">
@@ -340,7 +343,8 @@ def home(lang: str) -> str:
 <section class="s1" id="s1" data-dark="0">
   <div class="copy">
     <div class="num">01</div>
-    <h1>{t['h1']}</h1>
+    <h1 class="app">MyFinances</h1>
+    <p class="motto">{t['h1']}</p>
     <p>{t['p1']}</p>
     <a class="cta" href="{APP_STORE}">{t['cta']}</a><a class="cta ghost" href="#s2">{t['how']}</a>
   </div>
@@ -441,6 +445,8 @@ section.flip .copy{order:2}
 .num{font-weight:200;font-size:clamp(72px,11vw,168px);line-height:.85;letter-spacing:-.04em;opacity:.9}
 .s2 .num{color:var(--accent)}.s3 .num{color:var(--green)}.s4 .num{color:var(--coin)}
 h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1;font-size:clamp(40px,6vw,84px);margin:14px 0 18px}
+h1.app{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.01em;margin:18px 0 6px;opacity:.95}
+.motto{font-weight:800;letter-spacing:-.035em;line-height:1!important;font-size:clamp(40px,6vw,84px)!important;margin:0 0 18px;opacity:1!important}
 .copy p{font-size:clamp(16px,1.5vw,20px);line-height:1.5;max-width:30em;opacity:.88}
 .copy p+p{margin-top:12px}
 .cta{display:inline-flex;align-items:center;margin-top:28px;padding:14px 22px;border-radius:999px;background:var(--coin);color:var(--ink);font-weight:800;text-decoration:none;box-shadow:0 6px 0 var(--coin2),0 18px 30px rgba(0,0,40,.25);transition:transform .15s}
