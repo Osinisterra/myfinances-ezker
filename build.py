@@ -8,7 +8,7 @@ ROOT = Path(__file__).parent
 REPO = "https://github.com/Osinisterra/myfinances-site"
 EMAIL = "myfinancesapp.co@gmail.com"
 CONTACT = "mailto:" + EMAIL + "?subject=MyFinances"
-UPDATED = {"es": "26 de noviembre de 2026", "en": "November 26, 2026", "pt": "26 de novembro de 2026"}
+UPDATED = {"es": "13 de diciembre de 2026", "en": "December 13, 2026", "pt": "13 de dezembro de 2026"}
 
 # Rutas de cada página por idioma (relativas a la raíz del sitio).
 PATHS = {
@@ -33,13 +33,12 @@ PRIVACY = {
 <p class="lead">Resumen: <strong>MyFinances no recopila tus datos financieros.</strong> No hay servidores propios con tu información, cuentas de usuario, publicidad, analítica ni rastreo. El desarrollador no puede ver tus cuentas ni tus movimientos. Lo único que puede llegarle es el texto sin datos personales que tú decidas enviar con «Compartir formato» (ver abajo).</p>
 
 <h2>Dónde se guardan tus datos (iPhone)</h2>
-<p>Tus cuentas, movimientos, extractos, inversiones y presupuestos se guardan en tu iPhone, protegidos por el cifrado del dispositivo. Si tienes iCloud activo, la app los sincroniza con <strong>tu propio iCloud</strong> (base de datos privada de CloudKit), que solo tú puedes leer. <strong>Lo que viene de Gmail nunca va a iCloud</strong>: se queda en el iPhone que lo leyó, y cada dispositivo con Gmail conectado lo lee por su cuenta. Las claves de los extractos y la sesión del correo se guardan en el Llavero del iPhone y no se sincronizan.</p>
+<p>Tus cuentas, movimientos, extractos, inversiones y presupuestos se guardan en tu iPhone, protegidos por el cifrado del dispositivo. Si tienes iCloud activo, la app guarda <strong>todo</strong> automáticamente en <strong>tu propio iCloud</strong> (base de datos privada de CloudKit), que solo tú puedes leer, y lo sincroniza con tus otros dispositivos con la misma cuenta de Apple, también lo que llega del correo. Las claves de los extractos y las sesiones del correo se guardan en el Llavero del iPhone y no se sincronizan.</p>
 
 <h2>Correo (opcional, iPhone y Android)</h2>
-<p>Si conectas Gmail u Outlook, la app pide permiso <strong>de solo lectura</strong> y busca únicamente los correos de los remitentes de los bancos (avisos de compras, transferencias y extractos). Esos correos se leen y se procesan en tu teléfono, y la app guarda solo la frase del movimiento.</p>
-<p><strong>Los datos de Gmail nunca salen de tu teléfono:</strong> no se envían a ningún servidor del desarrollador ni de terceros, no se copian a iCloud, no se usan con inteligencia artificial en la nube y no se pueden enviar con «Compartir formato», ni siquiera después de desconectar Gmail. No se usan para publicidad ni se venden. Lo único que sale es lo que tú decides: el respaldo completo que creas en Ajustes, cifrado con tu contraseña y guardado donde tú elijas.</p>
-<p>Puedes desconectar el correo cuando quieras desde Ajustes de la app; al desconectar Gmail, la app le quita su permiso en tu cuenta de Google y te ofrece borrar el texto de los correos guardados. También puedes quitar el permiso desde la configuración de seguridad de tu cuenta de Google o Microsoft.</p>
-<p><strong>Gmail:</strong> el uso y la transferencia a cualquier otra app de la información recibida de las API de Google se ajustan a la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de datos de usuario de los servicios de API de Google</a>, incluidos los requisitos de Uso limitado. En concreto: los datos de Gmail solo se usan para registrar tus movimientos dentro de la app; no se usan para publicidad, para evaluar crédito ni para entrenar modelos de IA; y ninguna persona los lee. La app no guarda tu contraseña de Google.</p>
+<p>Si conectas Gmail u Outlook, la app solo lee: busca únicamente los correos de los remitentes de los bancos (avisos de compras, transferencias y extractos), no borra ni marca nada. Esos correos se leen y se procesan en tu teléfono, y la app guarda solo la frase del movimiento. <strong>Outlook</strong> se conecta en la página de Microsoft, con permiso de solo lectura. <strong>Gmail</strong> se conecta por IMAP con una <strong>contraseña de aplicación</strong> que tú creas en tu cuenta de Google solo para MyFinances; la app nunca pide ni guarda tu contraseña de Gmail.</p>
+<p>Lo que llega del correo no se envía a ningún servidor del desarrollador ni de terceros, no se usa con inteligencia artificial en la nube, no se usa para publicidad ni se vende. Como el resto de tus datos, se guarda en tu iCloud (iPhone) o en la copia automática de tu cuenta de Google (Android). La contraseña de aplicación de Gmail se guarda cifrada solo en ese teléfono (Llavero del iPhone o Keystore de Android): no va a iCloud, a la copia de Google ni al respaldo.</p>
+<p>Puedes desconectar el correo cuando quieras desde Ajustes de la app. Para quitar el acceso del todo, borra la contraseña de aplicación en tu cuenta de Google (Seguridad → Contraseñas de aplicaciones) o quita el permiso en la configuración de seguridad de tu cuenta de Microsoft.</p>
 
 <h2>Extractos en PDF</h2>
 <p>Los extractos que importas (o que llegan a tu correo, si lo autorizas) se abren y se leen en tu teléfono. Si un extracto tiene clave, puedes guardarla para los próximos: queda cifrada solo en tu teléfono (en el Llavero del iPhone) y puedes borrarla en Ajustes.</p>
@@ -48,7 +47,7 @@ PRIVACY = {
 <p>Cuando un extracto tiene un formato que la app no conoce, el iPhone puede leerlo con la inteligencia artificial de Apple, <strong>dentro del propio iPhone</strong>. MyFinances no usa inteligencia artificial en la nube.</p>
 
 <h2>Compartir formato (opcional)</h2>
-<p>Cuando registras a mano un aviso o correo de un banco que la app no reconoce, puede preguntarte si quieres compartir su formato para que la app lo reconozca sola en el futuro. Solo se envía si tocas «Enviar», después de mostrarte el texto exacto. Antes de enviarlo, la app <strong>quita montos, números, nombres de personas y comercios, correos, llaves, documentos, teléfonos, direcciones y tu nombre</strong>; queda solo la forma de la frase (por ejemplo «Compraste [monto] en [nombre]»). Se envía junto con el nombre o dominio del banco, el sistema (iPhone o Android) y la versión de la app, a una hoja de cálculo del desarrollador en Google (Google Apps Script). No lleva ningún dato que te identifique. Nunca se ofrece para lo que vino de Gmail. Puedes elegir «No volver a preguntar».</p>
+<p>Cuando registras a mano un aviso o correo de un banco que la app no reconoce, puede preguntarte si quieres compartir su formato para que la app lo reconozca sola en el futuro. Solo se envía si tocas «Enviar», después de mostrarte el texto exacto. Antes de enviarlo, la app <strong>quita montos, números, nombres de personas y comercios, correos, llaves, documentos, teléfonos, direcciones y tu nombre</strong>; queda solo la forma de la frase (por ejemplo «Compraste [monto] en [nombre]»). Se envía junto con el nombre o dominio del banco, el sistema (iPhone o Android) y la versión de la app, a una hoja de cálculo del desarrollador en Google (Google Apps Script). No lleva ningún dato que te identifique. Puedes elegir «No volver a preguntar».</p>
 
 <h2>Catálogo de bancos</h2>
 <p>Una vez al día, la app descarga de este sitio la lista pública de formatos de los bancos, firmada por el desarrollador, para reconocer correos nuevos sin actualizar la app. Esa descarga no lleva ningún dato tuyo.</p>
@@ -57,7 +56,7 @@ PRIVACY = {
 <p>Para mostrar los dólares en pesos, la app consulta la TRM oficial en datos.gov.co. Esa consulta no incluye ningún dato tuyo.</p>
 
 <h2>En Android</h2>
-<p>Tus cuentas, movimientos, extractos e inversiones se guardan en el almacenamiento privado de la app en tu teléfono. No hay sincronización en la nube ni copia automática en Google; el respaldo es un archivo cifrado con una contraseña que tú eliges y que guardas donde quieras. Sin esa contraseña nadie puede abrirlo.</p>
+<p>Tus cuentas, movimientos, extractos e inversiones se guardan en el almacenamiento privado de la app en tu teléfono. Si tienes activa la copia de seguridad de Google en el teléfono, Android guarda una copia automática de la app en <strong>tu propia cuenta de Google</strong>, <strong>cifrada de punta a punta</strong> con el bloqueo de pantalla (PIN, patrón o contraseña): ni Google ni el desarrollador pueden leerla, y si el teléfono no puede cifrarla, no se sube. Esa copia vuelve sola al instalar la app en un teléfono nuevo. No incluye las sesiones del correo ni las claves de los extractos. Además puedes crear un respaldo, un archivo cifrado con una contraseña que tú eliges y que guardas donde quieras.</p>
 <p><strong>Lectura de notificaciones (opcional).</strong> Solo si la activas, después de un aviso que explica qué hace, la app lee las notificaciones de las apps de tus bancos (por ejemplo Bancolombia, Nequi, Nu, Davivienda) y los SMS que vengan de un banco, para registrar compras y transferencias. Las notificaciones de cualquier otra app se ignoran y no se guardan. Todo se procesa en tu teléfono. Puedes apagarla cuando quieras en los ajustes del teléfono.</p>
 <p><strong>Traducción de categorías.</strong> Los nombres de las categorías que creas se traducen a los otros idiomas dentro del teléfono con ML Kit de Google. Esa biblioteca descarga el modelo del idioma y envía a Google datos técnicos de diagnóstico (modelo del teléfono, versión del sistema y de la app, rendimiento y errores), cifrados; no envía tus textos ni tus datos financieros.</p>
 
@@ -66,7 +65,7 @@ PRIVACY = {
 
 <h2>Borrar tus datos</h2>
 <p><strong>iPhone:</strong> borra la app. Si usaste iCloud, ve a Ajustes del iPhone → tu nombre → iCloud → Administrar almacenamiento → MyFinances → Eliminar datos.</p>
-<p><strong>Android:</strong> desinstala la app o ve a Ajustes del teléfono → Apps → MyFinances → Almacenamiento → Borrar datos.</p>
+<p><strong>Android:</strong> desinstala la app o ve a Ajustes del teléfono → Apps → MyFinances → Almacenamiento → Borrar datos. La copia automática se puede borrar en la app Google Drive → Copias de seguridad.</p>
 
 <h2>Menores de edad</h2>
 <p>MyFinances no está dirigida a menores de 13 años.</p>
@@ -79,13 +78,12 @@ PRIVACY = {
 <p class="lead">In short: <strong>MyFinances does not collect your financial data.</strong> There are no developer servers with your information, user accounts, ads, analytics or tracking. The developer cannot see your accounts or transactions. The only thing that can reach the developer is text without personal data that you choose to send with "Share format" (see below).</p>
 
 <h2>Where your data is stored (iPhone)</h2>
-<p>Your accounts, transactions, statements, investments and budgets are stored on your iPhone, protected by the device's encryption. If iCloud is on, the app syncs them with <strong>your own iCloud</strong> (CloudKit private database), which only you can read. <strong>Anything that comes from Gmail never goes to iCloud</strong>: it stays on the iPhone that read it, and each device with Gmail connected reads it on its own. Statement passwords and the email session are stored in the iPhone Keychain and are not synced.</p>
+<p>Your accounts, transactions, statements, investments and budgets are stored on your iPhone, protected by the device's encryption. If iCloud is on, the app automatically saves <strong>everything</strong> in <strong>your own iCloud</strong> (CloudKit private database), which only you can read, and syncs it with your other devices using the same Apple Account, including what comes from email. Statement passwords and email sessions are stored in the iPhone Keychain and are not synced.</p>
 
 <h2>Email (optional, iPhone and Android)</h2>
-<p>If you connect Gmail or Outlook, the app asks for <strong>read-only</strong> access and only looks for emails from bank senders (purchase, transfer and statement notices). Those emails are read and processed on your phone, and the app keeps only the transaction sentence.</p>
-<p><strong>Gmail data never leaves your phone:</strong> it is not sent to any developer or third-party server, not copied to iCloud, not used with cloud AI, and it cannot be sent with "Share format", not even after you disconnect Gmail. It is not used for ads or sold. The only thing that leaves is what you decide: the full backup you create in Settings, encrypted with your password and saved wherever you choose.</p>
-<p>You can disconnect email at any time in the app's Settings; when you disconnect Gmail, the app revokes its access in your Google account and offers to delete the stored email text. You can also remove access from your Google or Microsoft account security settings.</p>
-<p><strong>Gmail:</strong> MyFinances' use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Specifically: Gmail data is only used to record your transactions inside the app; it is not used for advertising, credit decisions or training AI models; and no person reads it. The app never stores your Google password.</p>
+<p>If you connect Gmail or Outlook, the app only reads: it looks only for emails from bank senders (purchase, transfer and statement notices) and never deletes or marks anything. Those emails are read and processed on your phone, and the app keeps only the transaction sentence. <strong>Outlook</strong> is connected on Microsoft's page with read-only access. <strong>Gmail</strong> is connected over IMAP with an <strong>app password</strong> you create in your Google account just for MyFinances; the app never asks for or stores your Gmail password.</p>
+<p>What comes from email is not sent to any developer or third-party server, not used with cloud AI, not used for ads and not sold. Like the rest of your data, it is saved in your iCloud (iPhone) or in your Google account's automatic backup (Android). The Gmail app password is stored encrypted only on that phone (iPhone Keychain or Android Keystore): it does not go to iCloud, the Google backup or your backup file.</p>
+<p>You can disconnect email at any time in the app's Settings. To remove access completely, delete the app password in your Google account (Security → App passwords) or remove access in your Microsoft account security settings.</p>
 
 <h2>PDF statements</h2>
 <p>Statements you import (or that arrive in your email, if you allow it) are opened and read on your phone. If a statement has a password, you can save it for the next ones: it stays encrypted on your phone only (in the iPhone Keychain) and you can delete it in Settings.</p>
@@ -94,7 +92,7 @@ PRIVACY = {
 <p>When a statement has a format the app doesn't know, the iPhone can read it with Apple's artificial intelligence, <strong>on the iPhone itself</strong>. MyFinances does not use cloud AI.</p>
 
 <h2>Share format (optional)</h2>
-<p>When you manually add a bank notice or email the app doesn't recognize, it may ask whether you want to share its format so the app recognizes it on its own in the future. It is only sent if you tap "Send", after showing you the exact text. Before sending, the app <strong>removes amounts, numbers, names of people and merchants, emails, keys, ID numbers, phone numbers, addresses and your name</strong>; only the shape of the sentence remains (for example "You bought [amount] at [name]"). It is sent with the bank's name or domain, the system (iPhone or Android) and the app version, to a developer spreadsheet on Google (Google Apps Script). It carries no data that identifies you. It is never offered for anything that came from Gmail. You can choose "Don't ask again".</p>
+<p>When you manually add a bank notice or email the app doesn't recognize, it may ask whether you want to share its format so the app recognizes it on its own in the future. It is only sent if you tap "Send", after showing you the exact text. Before sending, the app <strong>removes amounts, numbers, names of people and merchants, emails, keys, ID numbers, phone numbers, addresses and your name</strong>; only the shape of the sentence remains (for example "You bought [amount] at [name]"). It is sent with the bank's name or domain, the system (iPhone or Android) and the app version, to a developer spreadsheet on Google (Google Apps Script). It carries no data that identifies you. You can choose "Don't ask again".</p>
 
 <h2>Bank catalog</h2>
 <p>Once a day, the app downloads from this site the public list of bank formats, signed by the developer, to recognize new emails without updating the app. That download carries none of your data.</p>
@@ -103,7 +101,7 @@ PRIVACY = {
 <p>To show dollars in pesos, the app checks the official exchange rate (TRM) at datos.gov.co. That request includes none of your data.</p>
 
 <h2>On Android</h2>
-<p>Your accounts, transactions, statements and investments are stored in the app's private storage on your phone. There is no cloud sync and no automatic Google backup; the backup is a file encrypted with a password you choose, saved wherever you want. Without that password nobody can open it.</p>
+<p>Your accounts, transactions, statements and investments are stored in the app's private storage on your phone. If Google backup is on for your phone, Android keeps an automatic backup of the app in <strong>your own Google account</strong>, <strong>end-to-end encrypted</strong> with your screen lock (PIN, pattern or password): neither Google nor the developer can read it, and if the phone can't encrypt it, it isn't uploaded. That backup comes back by itself when you install the app on a new phone. It doesn't include email sessions or statement passwords. You can also create a backup file encrypted with a password you choose and save it wherever you want.</p>
 <p><strong>Reading notifications (optional).</strong> Only if you turn it on, after a notice that explains what it does, the app reads notifications from your banks' apps (for example Bancolombia, Nequi, Nu, Davivienda) and SMS that come from a bank, to record purchases and transfers. Notifications from any other app are ignored and not stored. Everything is processed on your phone. You can turn it off at any time in your phone's settings.</p>
 <p><strong>Category translation.</strong> The names of categories you create are translated into the other languages on the phone with Google's ML Kit. That library downloads the language model and sends Google technical diagnostic data (phone model, system and app version, performance and errors), encrypted; it does not send your texts or your financial data.</p>
 
@@ -112,7 +110,7 @@ PRIVACY = {
 
 <h2>Deleting your data</h2>
 <p><strong>iPhone:</strong> delete the app. If you used iCloud, go to iPhone Settings → your name → iCloud → Manage Storage → MyFinances → Delete Data.</p>
-<p><strong>Android:</strong> uninstall the app or go to phone Settings → Apps → MyFinances → Storage → Clear data.</p>
+<p><strong>Android:</strong> uninstall the app or go to phone Settings → Apps → MyFinances → Storage → Clear data. The automatic backup can be deleted in the Google Drive app → Backups.</p>
 
 <h2>Children</h2>
 <p>MyFinances is not directed to children under 13.</p>
@@ -125,13 +123,12 @@ PRIVACY = {
 <p class="lead">Resumo: <strong>o MyFinances não coleta seus dados financeiros.</strong> Não há servidores próprios com suas informações, contas de usuário, publicidade, análise nem rastreamento. O desenvolvedor não pode ver suas contas nem suas movimentações. A única coisa que pode chegar a ele é o texto sem dados pessoais que você decidir enviar com «Compartilhar formato» (veja abaixo).</p>
 
 <h2>Onde seus dados ficam (iPhone)</h2>
-<p>Suas contas, movimentações, extratos, investimentos e orçamentos ficam no seu iPhone, protegidos pela criptografia do aparelho. Se o iCloud estiver ativo, o app os sincroniza com <strong>o seu próprio iCloud</strong> (banco de dados privado do CloudKit), que só você pode ler. <strong>O que vem do Gmail nunca vai para o iCloud</strong>: fica no iPhone que o leu, e cada dispositivo com o Gmail conectado o lê por conta própria. As senhas dos extratos e a sessão do e-mail ficam nas Chaves do iPhone e não são sincronizadas.</p>
+<p>Suas contas, movimentações, extratos, investimentos e orçamentos ficam no seu iPhone, protegidos pela criptografia do aparelho. Se o iCloud estiver ativo, o app salva <strong>tudo</strong> automaticamente no <strong>seu próprio iCloud</strong> (banco de dados privado do CloudKit), que só você pode ler, e sincroniza com seus outros dispositivos com a mesma conta Apple, inclusive o que chega do e-mail. As senhas dos extratos e as sessões do e-mail ficam nas Chaves do iPhone e não são sincronizadas.</p>
 
 <h2>E-mail (opcional, iPhone e Android)</h2>
-<p>Se você conectar o Gmail ou o Outlook, o app pede acesso <strong>somente leitura</strong> e busca apenas os e-mails dos remetentes dos bancos (avisos de compras, transferências e extratos). Esses e-mails são lidos e processados no seu telefone, e o app guarda só a frase da movimentação.</p>
-<p><strong>Os dados do Gmail nunca saem do seu telefone:</strong> não são enviados a nenhum servidor do desenvolvedor nem de terceiros, não são copiados para o iCloud, não são usados com inteligência artificial na nuvem e não podem ser enviados com «Compartilhar formato», nem depois de desconectar o Gmail. Não são usados para publicidade nem vendidos. A única coisa que sai é o que você decide: o backup completo que você cria em Ajustes, criptografado com a sua senha e salvo onde você escolher.</p>
-<p>Você pode desconectar o e-mail quando quiser nos Ajustes do app; ao desconectar o Gmail, o app remove o próprio acesso na sua conta do Google e oferece apagar o texto dos e-mails guardados. Você também pode remover o acesso nas configurações de segurança da sua conta do Google ou da Microsoft.</p>
-<p><strong>Gmail:</strong> o uso e a transferência para qualquer outro app de informações recebidas das APIs do Google seguem a <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de dados do usuário dos serviços de API do Google</a>, incluindo os requisitos de Uso limitado. Ou seja: os dados do Gmail só são usados para registrar suas movimentações no app; não são usados para publicidade, análise de crédito ou treinamento de modelos de IA; e nenhuma pessoa os lê. O app nunca guarda sua senha do Google.</p>
+<p>Se você conectar o Gmail ou o Outlook, o app só lê: busca apenas os e-mails dos remetentes dos bancos (avisos de compras, transferências e extratos) e não apaga nem marca nada. Esses e-mails são lidos e processados no seu telefone, e o app guarda só a frase da movimentação. O <strong>Outlook</strong> é conectado na página da Microsoft, com acesso somente leitura. O <strong>Gmail</strong> é conectado por IMAP com uma <strong>senha de app</strong> que você cria na sua conta do Google só para o MyFinances; o app nunca pede nem guarda sua senha do Gmail.</p>
+<p>O que chega do e-mail não é enviado a nenhum servidor do desenvolvedor nem de terceiros, não é usado com inteligência artificial na nuvem, não é usado para publicidade nem vendido. Como o resto dos seus dados, fica no seu iCloud (iPhone) ou no backup automático da sua conta do Google (Android). A senha de app do Gmail fica criptografada só nesse telefone (Chaves do iPhone ou Keystore do Android): não vai para o iCloud, para o backup do Google nem para o arquivo de backup.</p>
+<p>Você pode desconectar o e-mail quando quiser nos Ajustes do app. Para remover o acesso por completo, apague a senha de app na sua conta do Google (Segurança → Senhas de app) ou remova o acesso nas configurações de segurança da sua conta da Microsoft.</p>
 
 <h2>Extratos em PDF</h2>
 <p>Os extratos que você importa (ou que chegam ao seu e-mail, se você autorizar) são abertos e lidos no seu telefone. Se um extrato tiver senha, você pode guardá-la para os próximos: ela fica criptografada só no seu telefone (nas Chaves do iPhone) e você pode apagá-la nos Ajustes.</p>
@@ -140,7 +137,7 @@ PRIVACY = {
 <p>Quando um extrato tem um formato que o app não conhece, o iPhone pode lê-lo com a inteligência artificial da Apple, <strong>dentro do próprio iPhone</strong>. O MyFinances não usa inteligência artificial na nuvem.</p>
 
 <h2>Compartilhar formato (opcional)</h2>
-<p>Quando você registra à mão um aviso ou e-mail de um banco que o app não reconhece, ele pode perguntar se você quer compartilhar o formato para reconhecê-lo sozinho no futuro. Só é enviado se você tocar em «Enviar», depois de ver o texto exato. Antes do envio, o app <strong>remove valores, números, nomes de pessoas e estabelecimentos, e-mails, chaves, documentos, telefones, endereços e o seu nome</strong>; fica só a forma da frase (por exemplo «Você comprou [valor] em [nome]»). É enviado com o nome ou domínio do banco, o sistema (iPhone ou Android) e a versão do app, para uma planilha do desenvolvedor no Google (Google Apps Script). Não leva nenhum dado que identifique você. Nunca é oferecido para o que veio do Gmail. Você pode escolher «Não perguntar de novo».</p>
+<p>Quando você registra à mão um aviso ou e-mail de um banco que o app não reconhece, ele pode perguntar se você quer compartilhar o formato para reconhecê-lo sozinho no futuro. Só é enviado se você tocar em «Enviar», depois de ver o texto exato. Antes do envio, o app <strong>remove valores, números, nomes de pessoas e estabelecimentos, e-mails, chaves, documentos, telefones, endereços e o seu nome</strong>; fica só a forma da frase (por exemplo «Você comprou [valor] em [nome]»). É enviado com o nome ou domínio do banco, o sistema (iPhone ou Android) e a versão do app, para uma planilha do desenvolvedor no Google (Google Apps Script). Não leva nenhum dado que identifique você. Você pode escolher «Não perguntar de novo».</p>
 
 <h2>Catálogo de bancos</h2>
 <p>Uma vez por dia, o app baixa deste site a lista pública de formatos dos bancos, assinada pelo desenvolvedor, para reconhecer e-mails novos sem atualizar o app. Esse download não leva nenhum dado seu.</p>
@@ -149,7 +146,7 @@ PRIVACY = {
 <p>Para mostrar os dólares em pesos, o app consulta a taxa oficial (TRM) em datos.gov.co. Essa consulta não inclui nenhum dado seu.</p>
 
 <h2>No Android</h2>
-<p>Suas contas, movimentações, extratos e investimentos ficam no armazenamento privado do app no seu telefone. Não há sincronização na nuvem nem backup automático no Google; o backup é um arquivo criptografado com uma senha que você escolhe e guarda onde quiser. Sem essa senha ninguém consegue abri-lo.</p>
+<p>Suas contas, movimentações, extratos e investimentos ficam no armazenamento privado do app no seu telefone. Se o backup do Google estiver ativo no telefone, o Android guarda um backup automático do app na <strong>sua própria conta do Google</strong>, <strong>criptografado de ponta a ponta</strong> com o bloqueio de tela (PIN, padrão ou senha): nem o Google nem o desenvolvedor conseguem lê-lo, e se o telefone não puder criptografá-lo, ele não é enviado. Esse backup volta sozinho ao instalar o app em um telefone novo. Não inclui as sessões do e-mail nem as senhas dos extratos. Além disso, você pode criar um backup, um arquivo criptografado com uma senha que você escolhe e guarda onde quiser.</p>
 <p><strong>Leitura de notificações (opcional).</strong> Só se você ativar, depois de um aviso que explica o que faz, o app lê as notificações dos apps dos seus bancos (por exemplo Bancolombia, Nequi, Nu, Davivienda) e os SMS que vierem de um banco, para registrar compras e transferências. Notificações de qualquer outro app são ignoradas e não são guardadas. Tudo é processado no seu telefone. Você pode desativá-la quando quiser nas configurações do telefone.</p>
 <p><strong>Tradução de categorias.</strong> Os nomes das categorias que você cria são traduzidos para os outros idiomas no próprio telefone com o ML Kit do Google. Essa biblioteca baixa o modelo do idioma e envia ao Google dados técnicos de diagnóstico (modelo do telefone, versão do sistema e do app, desempenho e erros), criptografados; não envia seus textos nem seus dados financeiros.</p>
 
@@ -158,7 +155,7 @@ PRIVACY = {
 
 <h2>Apagar seus dados</h2>
 <p><strong>iPhone:</strong> apague o app. Se você usou o iCloud, vá em Ajustes do iPhone → seu nome → iCloud → Gerenciar armazenamento → MyFinances → Apagar dados.</p>
-<p><strong>Android:</strong> desinstale o app ou vá em Configurações do telefone → Apps → MyFinances → Armazenamento → Limpar dados.</p>
+<p><strong>Android:</strong> desinstale o app ou vá em Configurações do telefone → Apps → MyFinances → Armazenamento → Limpar dados. O backup automático pode ser apagado no app Google Drive → Backups.</p>
 
 <h2>Menores de idade</h2>
 <p>O MyFinances não é direcionado a menores de 13 anos.</p>
@@ -185,6 +182,7 @@ SUPPORT = {
 <details><summary>¿Cómo importo un extracto?</summary><p>Comparte el PDF del extracto con MyFinances desde Archivos o Correo, o usa el botón de importar dentro de la app. Si el PDF tiene clave, la app te la pide y la guarda cifrada en el teléfono. Si lo autorizas, también lee los extractos que llegan a tu correo.</p></details>
 <details><summary>¿Cómo funcionan las alertas de dólar?</summary><p>En Inversiones → Dólar hoy → Alertas, elige si quieres que te avisemos cuando la TRM suba de un valor, baje de otro o cambie más de un porcentaje en el día. Se revisan al abrir la app y varias veces al día, y cada alerta avisa una vez por día.</p></details>
 <details><summary>¿Cómo paso mis datos a otro iPhone?</summary><p>Con iCloud activo se sincronizan solos. También puedes ir a Ajustes → Datos → Respaldo completo, guardar el archivo y restaurarlo en el otro teléfono.</p></details>
+<details><summary>¿Y a otro Android?</summary><p>Si el teléfono tiene activa la copia de seguridad de Google, al instalar MyFinances en el teléfono nuevo tus datos vuelven solos (Gmail y Outlook se vuelven a conectar). También sirve el respaldo de Ajustes.</p></details>
 <details><summary>¿La app usa inteligencia artificial?</summary><p>Solo la de Apple que funciona dentro de tu iPhone, para leer extractos que ningún lector reconoce. Todo ocurre en el teléfono: no se envía nada a ningún servidor.</p></details>
 <details><summary>¿Cómo borro todo?</summary><p>Mira la sección “Borrar tus datos” de la <a href="../privacidad/">política de privacidad</a>.</p></details>
 """,
@@ -204,6 +202,7 @@ SUPPORT = {
 <details><summary>How do I import a statement?</summary><p>Share the statement PDF with MyFinances from Files or Mail, or use the import button in the app. If the PDF has a password, the app asks for it and stores it encrypted on the phone. If you allow it, it also reads the statements that arrive in your email.</p></details>
 <details><summary>How do dollar alerts work?</summary><p>In Investments → Dollar today → Alerts, choose whether to be notified when the exchange rate (TRM) goes above a value, drops below another, or moves more than a percentage in a day. They're checked when you open the app and several times a day, and each alert notifies once a day.</p></details>
 <details><summary>How do I move my data to another iPhone?</summary><p>With iCloud on, it syncs by itself. You can also go to Settings → Data → Full backup, save the file and restore it on the other phone.</p></details>
+<details><summary>And to another Android?</summary><p>If Google backup is on, your data comes back by itself when you install MyFinances on the new phone (you reconnect Gmail and Outlook). The backup in Settings also works.</p></details>
 <details><summary>Does the app use artificial intelligence?</summary><p>Only Apple's on-device AI on your iPhone, to read statements no reader recognizes. Everything happens on the phone: nothing is sent to any server.</p></details>
 <details><summary>How do I delete everything?</summary><p>See the “Delete your data” section of the <a href="../privacy/">privacy policy</a>.</p></details>
 """,
@@ -223,6 +222,7 @@ SUPPORT = {
 <details><summary>Como importo um extrato?</summary><p>Compartilhe o PDF do extrato com o MyFinances pelo Arquivos ou Mail, ou use o botão de importar no app. Se o PDF tiver senha, o app a pede e a guarda criptografada no telefone. Se você autorizar, ele também lê os extratos que chegam ao seu e-mail.</p></details>
 <details><summary>Como funcionam os alertas do dólar?</summary><p>Em Investimentos → Dólar hoje → Alertas, escolha ser avisado quando a TRM subir de um valor, cair abaixo de outro ou mudar mais de uma porcentagem no dia. Eles são verificados ao abrir o app e várias vezes ao dia, e cada alerta avisa uma vez por dia.</p></details>
 <details><summary>Como passo meus dados para outro iPhone?</summary><p>Com o iCloud ativo, eles se sincronizam sozinhos. Você também pode ir em Ajustes → Dados → Backup completo, salvar o arquivo e restaurá-lo no outro telefone.</p></details>
+<details><summary>E para outro Android?</summary><p>Se o backup do Google estiver ativo, seus dados voltam sozinhos ao instalar o MyFinances no telefone novo (o Gmail e o Outlook são conectados de novo). O backup dos Ajustes também funciona.</p></details>
 <details><summary>O app usa inteligência artificial?</summary><p>Só a da Apple que funciona dentro do seu iPhone, para ler extratos que nenhum leitor reconhece. Tudo acontece no telefone: nada é enviado a nenhum servidor.</p></details>
 <details><summary>Como apago tudo?</summary><p>Veja a seção “Apagar seus dados” da <a href="../privacidade/">política de privacidade</a>.</p></details>
 """,
@@ -238,7 +238,7 @@ def rel(from_path: str, to_path: str) -> str:
 
 APP_STORE = "https://apps.apple.com/co/app/myfinances-co/id6837031826"
 
-# Textos de la página principal. El párrafo de Gmail lo exige la verificación de Google: no quitarlo.
+# Textos de la página principal.
 HOME = {
 "es": {
     "title": "App de finanzas personales",
@@ -255,7 +255,7 @@ HOME = {
     "h4": "Se queda<br>en tu teléfono.",
     "p4": "Sin servidores, sin publicidad, sin rastreo. El desarrollador no puede ver tus cuentas ni tus movimientos.",
     "chips": ["Sin servidores", "Sin anuncios", "Face ID", "Respaldo cifrado"],
-    "gmail": "<strong>Gmail (opcional).</strong> Si conectas Gmail, MyFinances pide permiso de <strong>solo lectura</strong> (<code>gmail.readonly</code>) para leer, en tu teléfono, únicamente los correos de los remitentes de tus bancos (avisos de compras, transferencias, depósitos y extractos) y convertirlos en movimientos. Los datos de Gmail se procesan solo en tu teléfono: no se envían a ningún servidor, no se comparten, no se usan para publicidad ni para entrenar IA, y ninguna persona los lee. Puedes desconectar Gmail en Ajustes cuando quieras. Detalles en la <a href=\"{privacy}\">política de privacidad</a>.",
+    "gmail": "<strong>Gmail (opcional).</strong> Si conectas Gmail, MyFinances lo lee por IMAP con una <strong>contraseña de aplicación</strong> que creas en tu cuenta de Google solo para la app (nunca tu contraseña de Gmail). Lee, en tu teléfono, únicamente los correos de los remitentes de tus bancos (avisos de compras, transferencias, depósitos y extractos) y los convierte en movimientos; no borra ni marca nada. No se envían a ningún servidor del desarrollador, no se usan para publicidad ni para entrenar IA, y ninguna persona los lee. Puedes desconectar Gmail en Ajustes y borrar la contraseña en Google cuando quieras. Detalles en la <a href=\"{privacy}\">política de privacidad</a>.",
     "made": "Hecho en Colombia",
 },
 "en": {
@@ -273,7 +273,7 @@ HOME = {
     "h4": "It stays<br>on your phone.",
     "p4": "No servers, no ads, no tracking. The developer can't see your accounts or transactions.",
     "chips": ["No servers", "No ads", "Face ID", "Encrypted backup"],
-    "gmail": "<strong>Gmail (optional).</strong> If you connect Gmail, MyFinances asks for <strong>read-only</strong> access (<code>gmail.readonly</code>) to read, on your phone, only the emails sent by your banks (purchase, transfer and deposit alerts and statements) and turn them into transactions. Gmail data is processed only on your phone: it is not sent to any server, not shared, not used for ads or to train AI, and no person reads it. You can disconnect Gmail in Settings at any time. Details in the <a href=\"{privacy}\">privacy policy</a>.",
+    "gmail": "<strong>Gmail (optional).</strong> If you connect Gmail, MyFinances reads it over IMAP with an <strong>app password</strong> you create in your Google account just for the app (never your Gmail password). On your phone, it reads only the emails sent by your banks (purchase, transfer and deposit alerts and statements) and turns them into transactions; it never deletes or marks anything. Nothing is sent to any developer server, used for ads or to train AI, and no person reads it. You can disconnect Gmail in Settings and delete the password in Google at any time. Details in the <a href=\"{privacy}\">privacy policy</a>.",
     "made": "Made in Colombia",
 },
 "pt": {
@@ -291,7 +291,7 @@ HOME = {
     "h4": "Fica<br>no seu telefone.",
     "p4": "Sem servidores, sem publicidade, sem rastreamento. O desenvolvedor não pode ver suas contas nem suas movimentações.",
     "chips": ["Sem servidores", "Sem anúncios", "Face ID", "Backup criptografado"],
-    "gmail": "<strong>Gmail (opcional).</strong> Se você conectar o Gmail, o MyFinances pede acesso <strong>somente leitura</strong> (<code>gmail.readonly</code>) para ler, no seu telefone, apenas os e-mails dos seus bancos (alertas de compras, transferências, depósitos e extratos) e transformá-los em movimentações. Os dados do Gmail são processados só no seu telefone: não são enviados a nenhum servidor, não são compartilhados, não são usados para publicidade nem para treinar IA, e nenhuma pessoa os lê. Você pode desconectar o Gmail nos Ajustes quando quiser. Detalhes na <a href=\"{privacy}\">política de privacidade</a>.",
+    "gmail": "<strong>Gmail (opcional).</strong> Se você conectar o Gmail, o MyFinances o lê por IMAP com uma <strong>senha de app</strong> que você cria na sua conta do Google só para o app (nunca sua senha do Gmail). No seu telefone, lê apenas os e-mails dos seus bancos (alertas de compras, transferências, depósitos e extratos) e os transforma em movimentações; não apaga nem marca nada. Nada é enviado a nenhum servidor do desenvolvedor, usado para publicidade ou para treinar IA, e nenhuma pessoa os lê. Você pode desconectar o Gmail nos Ajustes e apagar a senha no Google quando quiser. Detalhes na <a href=\"{privacy}\">política de privacidade</a>.",
     "made": "Feito na Colômbia",
 },
 }
